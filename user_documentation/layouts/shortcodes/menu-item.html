@@ -1,0 +1,14 @@
+{{- if or .IsNamedParams (ne (len .Params) 1) -}}
+  {{- errorf "menu-item expects one menu key at %s" .Position -}}
+{{- else -}}
+  {{- $key := .Get 0 -}}
+  {{- with index site.Data.menu_items $key -}}
+    {{- if or (not .title) (not .icon) -}}
+      {{- errorf "menu-item %q needs a title and a Bootstrap Icons icon name at %s" $key $.Position -}}
+    {{- else -}}
+      <span class="docs-menu-item rounded{{ if .primary }} docs-menu-item-primary{{ end }}"><i class="bi bi-{{ .icon }}" aria-hidden="true"></i> {{ .title }}</span>
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "unknown menu-item key %q at %s; see data/menu_items.yaml" $key $.Position -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,7 @@
+{{- if or .IsNamedParams (ne (len .Params) 1) -}}
+  {{- errorf "workbench-link expects one link name at %s" .Position -}}
+{{- else -}}
+  {{- with partial "workbench-link-target.html" (.Get 0) -}}
+    {{- partial "prose-link.html" . -}}
+  {{- end -}}
+{{- end -}}

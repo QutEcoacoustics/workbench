@@ -1,0 +1,31 @@
+edit-project:
+  title: Edit this project
+  icon: pencil-square
+edit-permissions:
+  title: Edit permissions
+  icon: key
+projects:
+  title: Projects
+  icon: globe-asia-australia
+request-access:
+  title: Request access
+  icon: key
+audio-recordings:
+  title: Audio Recordings
+  icon: file-zip
+my-profile:
+  title: My Profile
+  icon: person-fill
+recording-uploads:
+  title: Recording Uploads
+  icon: cloud
+new-upload:
+  title: New Upload
+  icon: cloud-arrow-up
+  primary: true
+download-recordings:
+  title: Download Recordings
+  icon: file-earmark-arrow-down
+download-annotations:
+  title: Download Annotations
+  icon: file-earmark-arrow-down

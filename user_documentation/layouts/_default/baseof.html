@@ -1,0 +1,183 @@
+{{- $brand := partial "brand-label.html" "bare" -}}
+{{- $metadata := partial "page-metadata.html" . -}}
+{{- $home := partial "workbench-link-target.html" "home" -}}
+{{- $returnLabel := printf "Return to %s" (partial "brand-label.html" "") -}}
+{{- $primary := .Site.Params.primary_color -}}
+{{- if not (findRE "^#[0-9a-fA-F]{6}$" $primary) -}}
+  {{- errorf "params.primary_color must be a quoted six-digit hex colour, e.g. \"#075c92\"" -}}
+{{- end -}}
+<!doctype html>
+<html lang="{{ .Site.LanguageCode | default "en-au" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ with $metadata.title }}{{ . }} · {{ end }}{{ $brand }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    {{- with resources.Get "css/docs.css" }}
+      {{- if eq hugo.Environment "development" }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}">
+      {{- else }}
+        {{- with . | minify | fingerprint }}
+          <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- with resources.Get "js/docs.js" | js.Build (dict "format" "esm" "externals" (slice "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.basic.min.mjs")) }}
+      {{- if eq hugo.Environment "development" }}
+        <script src="{{ .RelPermalink }}" type="module"></script>
+      {{- else }}
+        {{- with . | minify | fingerprint }}
+          <script src="{{ .RelPermalink }}" type="module" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </head>
+  <body style="--docs-primary: {{ $primary }}">
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+    <header class="site-header sticky-lg-top bg-white border-bottom">
+      <nav class="docs-container primary-nav" aria-label="Primary">
+        <a class="brand-link" href="{{ $home.href }}" aria-label="{{ $returnLabel }}">
+          {{ with .Site.Params.logo }}
+            <img class="brand-logo" src="{{ . | relURL }}" alt="{{ $brand }}">
+          {{ else }}
+            <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="currentColor"/>
+              <path d="M6 16h3m2-5v10m5-15v20m5-17v14m3-7h2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            {{ $brand }}
+          {{ end }}
+        </a>
+        {{ with .Site.Home.OutputFormats.Get "JSON" }}
+          <div class="docs-search" role="search" data-index="{{ .RelPermalink }}" hidden>
+            <label class="visually-hidden" for="docs-query">Search</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>
+            </svg>
+            <input id="docs-query" class="form-control" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results">
+            <div class="search-panel shadow-sm" hidden>
+              <p role="status" class="small text-secondary mb-0"></p>
+              <ul id="search-results" class="list-unstyled mb-0"></ul>
+            </div>
+          </div>
+        {{ end }}
+      </nav>
+    </header>
+    <div class="docs-container docs-layout">
+      {{ partial "sidebar.html" . }}
+      <main id="main" class="docs-main" tabindex="-1">
+        {{ if not .IsHome }}
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb small">
+              <li class="breadcrumb-item"><a href="{{ .Site.Home.RelPermalink }}">Documentation</a></li>
+              {{ with .Parent }}{{ if not .IsHome }}
+                <li class="breadcrumb-item"><a href="{{ .RelPermalink }}">{{ (partial "page-metadata.html" .).linkTitle }}</a></li>
+              {{ end }}{{ end }}
+              <li class="breadcrumb-item active" aria-current="page">{{ $metadata.linkTitle }}</li>
+            </ol>
+          </nav>
+        {{ end }}
+        {{ block "main" . }}{{ end }}
+        {{ partial "page-navigation.html" . }}
+      </main>
+    </div>
+    <footer class="border-top py-3 small">
+      <div class="docs-container"><a href="{{ $home.href }}">{{ $returnLabel }} <span aria-hidden="true">&rarr;</span></a></div>
+    </footer>
+    {{ if .Store.Get "hasMermaid" }}
+      <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
+        const primary = {{ $primary }};
+        const [red, green, blue] = primary.slice(1).match(/../g).map(channel => {
+          const value = parseInt(channel, 16) / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        // Choose whichever label colour has the higher WCAG contrast.
+        const primaryTextColor = (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05)
+          ? "#000000" : "#ffffff";
+        mermaid.initialize({
+          startOnLoad: true,
+          theme: "base",
+          // Gantt rows cycle through the brand colour, then blue, green, and purple.
+          // Tasks tagged `crit` use the crit theme variables instead.
+          themeCSS: `
+            .task0 { fill: #ca7d2f; stroke: #774b1c; }
+            .taskText0:not(.critText0, .doneText0, .activeText0) { fill: ${primaryTextColor}; }
+            .task1 { fill: #cfe2ff; stroke: #084298; }
+            .task2 { fill: #d1e7dd; stroke: #0f5132; }
+            .task3 { fill: #e2d9f3; stroke: #432874; }
+          `,
+          flowchart: { useMaxWidth: false },
+          gantt: {
+            useMaxWidth: false,
+            useWidth: 640,
+            fontSize: 16,
+            sectionFontSize: 16,
+            numberSectionStyles: 4,
+            barHeight: 36,
+            leftPadding: 150,
+            rightPadding: 30,
+          },
+          themeVariables: {
+            fontFamily: "system-ui, sans-serif",
+            fontSize: "16px",
+            primaryColor: {{ printf "%s26" $primary }},
+            primaryTextColor: "#202b38",
+            primaryBorderColor: {{ $primary }},
+            secondaryTextColor: "#202b38",
+            tertiaryTextColor: "#202b38",
+            textColor: "#202b38",
+            titleColor: "#202b38",
+            lineColor: "#4b5563",
+            edgeLabelBackground: "#ffffff",
+            doneTaskBkgColor: {{ $primary }},
+            doneTaskBorderColor: {{ $primary }},
+            activeTaskBkgColor: {{ printf "%s26" $primary }},
+            activeTaskBorderColor: {{ $primary }},
+            critBkgColor: "#ffcdca",
+            critBorderColor: "#b02a37",
+          },
+        });
+      </script>
+    {{ end }}
+    {{ if .Store.Get "hasD2" }}
+      <script type="module">
+        import { D2 } from "https://cdn.jsdelivr.net/npm/@d2lang/d2@0.3.0/dist/browser/index.js";
+        // Derive a D2 palette from the instance's primary colour.
+        const primary = {{ $primary }};
+        const mix = (a, b, w) => "#" + [0, 1, 2].map(i =>
+          Math.round(parseInt(a.slice(1 + 2*i, 3 + 2*i), 16) * (1 - w) + parseInt(b.slice(1 + 2*i, 3 + 2*i), 16) * w)
+            .toString(16).padStart(2, "0")).join("");
+        const tint = w => mix("#ffffff", primary, w);
+        const theme = `vars: { d2-config: { theme-overrides: {
+          B1: "${mix(primary, "#182332", 0.4)}"
+          B2: "${primary}"
+          B3: "${tint(0.45)}"
+          B4: "${tint(0.2)}"
+          B5: "${tint(0.1)}"
+          B6: "${tint(0.05)}"
+        } } }\n`;
+        const blocks = document.querySelectorAll("pre.d2");
+        const d2 = new D2();
+        try {
+          for (const block of blocks) {
+            const svg = await d2.renderSVG(theme + block.textContent, { layout: "elk", pad: 8 });
+            const figure = document.createElement("div");
+            figure.className = "d2-diagram";
+            if (block.dataset.alt) {
+              figure.setAttribute("role", "img");
+              figure.setAttribute("aria-label", block.dataset.alt);
+            }
+            figure.innerHTML = svg;
+            block.replaceWith(figure);
+          }
+        } catch (error) {
+          console.error("Could not render D2 diagram; showing its source instead", error);
+        } finally {
+          await d2.dispose();
+        }
+      </script>
+    {{ end }}
+  </body>
+</html>

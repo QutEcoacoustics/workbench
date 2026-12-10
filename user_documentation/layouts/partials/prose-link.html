@@ -1,0 +1,4 @@
+{{- $url := urls.Parse .href -}}
+{{- $external := and $url.Host (in (slice "" "https" "http") $url.Scheme) (ne (lower $url.Host) (lower (urls.Parse site.BaseURL).Host)) -}}
+<a href="{{ .href }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if $external }} rel="external"{{ end }}>{{ .text }}{{ if $external }}<i class="bi bi-box-arrow-up-right ms-1 small" aria-hidden="true"></i>{{ end }}</a>
+{{- /* No trailing space before punctuation. */ -}}

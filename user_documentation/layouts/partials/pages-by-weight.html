@@ -1,0 +1,21 @@
+{{- /* Keep Hugo's weight/date ordering, but break ties using resolved labels. */ -}}
+{{- $pages := slice -}}
+{{- $group := slice -}}
+{{- $groupKey := "" -}}
+{{- $hasTerms := false -}}
+{{- range .ByWeight -}}
+  {{- $key := printf "%d/%d" .Weight .Date.Unix -}}
+  {{- if and $group (ne $key $groupKey) -}}
+    {{- if $hasTerms }}{{ $group = sort $group "label" }}{{ end -}}
+    {{- range $group }}{{ $pages = $pages | append .page }}{{ end -}}
+    {{- $group = slice -}}
+    {{- $hasTerms = false -}}
+  {{- end -}}
+  {{- $label := (partial "page-metadata.html" .).linkTitle -}}
+  {{- $hasTerms = or $hasTerms (ne $label .LinkTitle) -}}
+  {{- $group = $group | append (dict "page" . "label" $label) -}}
+  {{- $groupKey = $key -}}
+{{- end -}}
+{{- if $hasTerms }}{{ $group = sort $group "label" }}{{ end -}}
+{{- range $group }}{{ $pages = $pages | append .page }}{{ end -}}
+{{- return $pages -}}

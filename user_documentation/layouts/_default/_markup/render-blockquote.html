@@ -1,0 +1,23 @@
+{{- $alerts := dict
+  "note" (dict "title" "Note" "icon" "info-circle")
+  "tip" (dict "title" "Tip" "icon" "lightbulb")
+  "important" (dict "title" "Important" "icon" "exclamation-square")
+  "warning" (dict "title" "Warning" "icon" "exclamation-triangle")
+  "caution" (dict "title" "Caution" "icon" "exclamation-octagon")
+-}}
+{{- if eq .Type "alert" -}}
+  {{- with index $alerts .AlertType -}}
+<div class="callout callout-{{ $.AlertType }}" role="note">
+  <p class="callout-title"><i class="bi bi-{{ .icon }}" aria-hidden="true"></i>{{ $.AlertTitle | default .title }}</p>
+  {{ $.Text }}
+</div>
+  {{- else -}}
+    {{- errorf "%s: unsupported alert [!%s]; use NOTE, TIP, IMPORTANT, WARNING, or CAUTION" $.Position (upper $.AlertType) -}}
+  {{- end -}}
+{{- else -}}
+  {{- if findRE `^\s*<p>\[(?i:note|tip|important|warning|caution|info)\]` .Text 1 -}}
+    {{- errorf "%s: write alerts with an exclamation mark, e.g. > [!NOTE]" .Position -}}
+  {{- end -}}
+<blockquote>
+{{ .Text }}</blockquote>
+{{- end -}}

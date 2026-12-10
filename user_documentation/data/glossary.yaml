@@ -1,0 +1,28 @@
+annotation:
+  definition: >-
+    A labelled mark on part of an audio recording that identifies a sound
+    event, such as a species call.
+audio-recording:
+  definition: >-
+    A continuous audio file captured by a sensor at one location.
+point:
+  definition: >-
+    The label for a recording location within a grouped area.
+project:
+  definition: >-
+    A logical collection of work: the audio recordings, places, and
+    permissions for one study or collection.
+region:
+  definition: >-
+    A group of sites that belong to the same area.
+site:
+  definition: >-
+    A place on the ground where a sensor was deployed to collect audio
+    recordings.
+deployment:
+  definition: >-
+    The act of installing a sensor at a location to collect data.
+    Deployments start and end, and metadata is often collected
+    by the deployer. 
+    If a sensors is faulty or fails, its deployment ends,
+    and another device may deployed in the same location - that's a new deployment.

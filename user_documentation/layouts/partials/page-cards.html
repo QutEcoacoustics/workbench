@@ -1,0 +1,23 @@
+{{ with partial "pages-by-weight.html" .Pages }}
+  <h2 class="h5 mt-5 mb-3">{{ if $.IsHome }}Browse by topic{{ else }}In this section{{ end }}</h2>
+  <ul class="row row-cols-1 row-cols-md-2 g-3 list-unstyled">
+    {{ range . }}
+      {{ $metadata := partial "page-metadata.html" . }}
+      <li class="col">
+        <div class="card topic-card h-100">
+          <div class="card-body">
+            <span class="topic-meta">
+              {{- if .IsSection -}}
+                {{ $count := len .RegularPages }}{{ $count }} {{ cond (eq $count 1) "article" "articles" }}
+              {{- else if $.IsHome -}}Reference
+              {{- else -}}Article
+              {{- end -}}
+            </span>
+            <h3 class="h5"><a class="stretched-link" href="{{ .RelPermalink }}">{{ $metadata.title }}</a></h3>
+            {{ with $metadata.description }}<p class="text-secondary mb-0">{{ . }}</p>{{ end }}
+          </div>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

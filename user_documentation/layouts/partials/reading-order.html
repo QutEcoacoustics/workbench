@@ -1,0 +1,7 @@
+{{- $pages := slice . -}}
+{{- if or .IsHome .IsSection -}}
+  {{- range partial "pages-by-weight.html" .Pages -}}
+    {{- $pages = $pages | append (partial "reading-order.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

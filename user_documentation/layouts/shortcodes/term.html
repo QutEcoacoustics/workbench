@@ -1,0 +1,7 @@
+{{- $key := .Get 0 -}}
+{{- if or .IsNamedParams (not $key) -}}
+  {{- errorf "term expects a glossary key at %s" .Position -}}
+{{- else -}}
+  {{- $label := partial "term-display.html" (dict "key" $key "form" (.Get 1 | default "") "position" .Position) -}}
+  <a class="term" href="{{ (site.GetPage "/glossary").RelPermalink }}#{{ $key }}">{{ $label }}</a>
+{{- end -}}

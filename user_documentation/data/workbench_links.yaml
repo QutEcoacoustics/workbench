@@ -1,0 +1,12 @@
+home:
+  type: client
+  path: /
+  title: Workbench home
+contact-us:
+  type: client
+  path: /about/contact_us
+  title: contact us
+openapi:
+  type: api
+  path: /api-docs
+  title: OpenAPI specification

@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{ $metadata := partial "page-metadata.html" . }}
+  <article>
+    <h1>{{ $metadata.title }}</h1>
+    {{ with $metadata.description }}<p class="summary">{{ . }}</p>{{ end }}
+    {{ .Content }}
+    <dl class="glossary">
+      {{ range $key, $entry := site.Data.glossary }}
+        <dt id="{{ $key }}">{{ strings.FirstUpper (index (site.Params.terms | default dict) $key | default $key) }}</dt>
+        <dd>{{ $entry.definition | markdownify }}</dd>
+      {{ end }}
+    </dl>
+  </article>
+{{ end }}

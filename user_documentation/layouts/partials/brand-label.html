@@ -1,0 +1,7 @@
+{{- $name := site.Params.brand_name | default site.Title -}}
+{{- $article := site.Params.brand_article -}}
+{{- if and $article (ne . "bare") -}}
+  {{- if eq . "cap" }}{{ $article = strings.FirstUpper $article }}{{ end -}}
+  {{- $name = printf "%s %s" $article $name -}}
+{{- end -}}
+{{- return $name -}}

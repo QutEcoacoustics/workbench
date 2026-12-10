@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{ partial "validate-stable-links.html" . }}
+  {{ $metadata := partial "page-metadata.html" . }}
+  <article>
+    <p class="eyebrow">Documentation</p>
+    <h1>{{ $metadata.title }}</h1>
+    {{ with $metadata.description }}<p class="summary">{{ . }}</p>{{ end }}
+    {{ .Content }}
+    {{ partial "page-cards.html" . }}
+  </article>
+{{ end }}

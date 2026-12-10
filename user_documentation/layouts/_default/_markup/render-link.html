@@ -1,0 +1,17 @@
+{{- $page := .PageInner -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if in (slice "api" "client") $u.Scheme -}}
+  {{- errorf "%s: use the workbench-link shortcode instead of %q; see data/workbench_links.yaml" $page.Path .Destination -}}
+{{- else if not (or $u.Scheme $u.Host) -}}
+  {{- $target := $page -}}
+  {{- with $u.Path -}}
+    {{- $target = or ($page.GetPage .) ($page.Resources.Get .) (resources.Get .) -}}
+  {{- end -}}
+  {{- with $target -}}
+    {{- $href = printf "%s%s" .RelPermalink (replaceRE `^[^?#]+` "" $href) -}}
+  {{- else -}}
+    {{- errorf "%s: cannot resolve Markdown link %q" $page.Path .Destination -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "prose-link.html" (dict "href" $href "text" .Text "title" .Title) -}}

@@ -1,0 +1,17 @@
+{{- $name := .Get 0 -}}
+{{- $alt := .Get 1 -}}
+{{- if or .IsNamedParams (not $alt) -}}
+  {{- errorf "drawio expects a diagram name and alt text at %s" .Position -}}
+{{- else -}}
+  {{- with .Page.Resources.Get (printf "%s.drawio.svg" $name) -}}
+    {{- if eq hugo.Environment "development" -}}
+      <img class="drawio-diagram" src="{{ .RelPermalink }}" alt="{{ $alt }}">
+    {{- else -}}
+      {{- with . | fingerprint -}}
+        <img class="drawio-diagram" src="{{ .RelPermalink }}" alt="{{ $alt }}">
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "drawio diagram %q not found in this page's bundle at %s" $name .Position -}}
+  {{- end -}}
+{{- end -}}

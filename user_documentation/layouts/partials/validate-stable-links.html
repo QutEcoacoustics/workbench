@@ -1,0 +1,14 @@
+{{- $required := site.Data.stable_links -}}
+{{- if not (reflect.IsSlice $required) -}}
+  {{- errorf "data/stable_links.yaml must contain a list of required alias paths" -}}
+{{- else -}}
+  {{- $pages := where site.Pages "RelPermalink" "ne" "" -}}
+  {{- range $required -}}
+    {{- $owners := where $pages "Aliases" "intersect" (slice .) -}}
+    {{- if not $owners -}}
+      {{- errorf "Missing stable link %q: add it to the target page's aliases (required by data/stable_links.yaml)" . -}}
+    {{- else if gt (len $owners) 1 -}}
+      {{- errorf "Stable link %q must belong to one page, but is claimed by %v" . $owners -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

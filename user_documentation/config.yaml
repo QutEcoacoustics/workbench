@@ -1,0 +1,23 @@
+baseURL: https://docs.example.invalid/
+languageCode: en-au
+title: Acoustic Workbench Docs
+
+params:
+  brand_name: Acoustic Workbench
+  brand_article: "the " # Set to "the" for A2O; leave empty for Ecosounds.
+  client_domain: https://example.invalid
+  api_domain: https://api.example.invalid
+  primary_color: "#912f00" # Use a quoted six-digit hex color.
+  logo: "" # Optional: path under static/ or an absolute HTTPS URL.
+  # Labels for core concepts. Override per instance to rename a concept
+  # in term shortcodes, diagrams, and {term:...} front matter placeholders.
+  terms:
+    project: project
+    region: region
+    site: site
+    point: point
+    audio-recording: audio recording
+    annotation: annotation
+
+outputs:
+  home: [HTML, RSS, JSON]

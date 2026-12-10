@@ -1,0 +1,6 @@
+{{- $form := .Get 0 | default "" -}}
+{{- if or .IsNamedParams (gt (len .Params) 1) (not (in (slice "" "cap" "bare") $form)) -}}
+  {{- errorf "brand expects no argument, \"cap\", or \"bare\" at %s" .Position -}}
+{{- end -}}
+{{- $home := partial "workbench-link-target.html" "home" -}}
+{{- partial "prose-link.html" (dict "href" $home.href "text" (partial "brand-label.html" $form)) -}}

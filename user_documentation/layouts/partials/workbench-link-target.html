@@ -1,0 +1,20 @@
+{{- $name := . -}}
+{{- $target := dict -}}
+{{- with index site.Data.workbench_links $name -}}
+  {{- if not (in (slice "client" "api") .type) -}}
+    {{- errorf "workbench-link %q: type must be client or api in data/workbench_links.yaml" $name -}}
+  {{- else if or (not .title) (not (strings.HasPrefix (.path | default "") "/")) (strings.HasPrefix (.path | default "") "//") -}}
+    {{- errorf "workbench-link %q: provide a title and a path beginning with a single / in data/workbench_links.yaml" $name -}}
+  {{- else -}}
+    {{- $domain := printf "%s_domain" .type -}}
+    {{- $base := index site.Params $domain -}}
+    {{- if not $base -}}
+      {{- errorf "workbench-link %q requires params.%s" $name $domain -}}
+    {{- else -}}
+      {{- $target = dict "href" (printf "%s%s" (strings.TrimSuffix "/" $base) .path) "text" .title -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "unknown workbench-link %q; see data/workbench_links.yaml" $name -}}
+{{- end -}}
+{{- return $target -}}

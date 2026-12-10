@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $metadata := partial "page-metadata.html" . }}
+  <section>
+    <h1>{{ $metadata.title }}</h1>
+    {{ with $metadata.description }}<p class="summary">{{ . }}</p>{{ end }}
+    {{ .Content }}
+    {{ range partial "pages-by-weight.html" .RegularPages }}
+      {{ $metadata := partial "page-metadata.html" . }}
+      <article>
+        <h2 id="{{ $metadata.title | anchorize }}"><a href="{{ .RelPermalink }}">{{ $metadata.title }}</a></h2>
+        {{ .Summary }}
+        {{ if .Truncated }}
+          <p><a href="{{ .RelPermalink }}">see more...<span class="visually-hidden"> about {{ $metadata.linkTitle }}</span></a></p>
+        {{ end }}
+      </article>
+    {{ end }}
+  </section>
+{{ end }}

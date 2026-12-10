@@ -1,0 +1,2 @@
+<pre class="d2"{{ with .Attributes.alt }} data-alt="{{ . }}"{{ end }}>{{ .Inner | htmlEscape | safeHTML }}</pre>
+{{- .Page.Store.Set "hasD2" true -}}

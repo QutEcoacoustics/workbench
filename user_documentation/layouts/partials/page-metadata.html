@@ -1,0 +1,14 @@
+{{- $metadata := dict -}}
+{{- $pattern := `\{term:([a-z][a-z0-9-]*)(:([a-z-]+))?\}` -}}
+{{- range $field, $value := dict "title" .Title "linkTitle" .LinkTitle "description" .Description -}}
+  {{- $position := printf "%s (%s)" $.Path $field -}}
+  {{- if strings.Contains (replaceRE $pattern "" $value) "{term:" -}}
+    {{- errorf "invalid term placeholder at %s; use {term:site} or {term:site:plural}" $position -}}
+  {{- end -}}
+  {{- range findRESubmatch $pattern $value -}}
+    {{- $label := partial "term-display.html" (dict "key" (index . 1) "form" (index . 3) "position" $position) -}}
+    {{- $value = replace $value (index . 0) $label -}}
+  {{- end -}}
+  {{- $metadata = merge $metadata (dict $field $value) -}}
+{{- end -}}
+{{- return $metadata -}}

@@ -1,0 +1,16 @@
+{{- $pages := partialCached "reading-order.html" .Site.Home -}}
+{{- range $i, $page := $pages -}}
+  {{- if and ($page.Eq $) (gt (len $pages) 1) -}}
+    <nav aria-label="Page navigation" class="d-flex flex-wrap gap-3 mt-5 pt-3 border-top">
+      {{ if gt $i 0 }}
+        {{ $prev := index $pages (sub $i 1) }}
+        <a rel="prev" href="{{ $prev.RelPermalink }}"><span aria-hidden="true">&larr;</span> Previous: {{ (partial "page-metadata.html" $prev).linkTitle }}</a>
+      {{ end }}
+      {{ if lt (add $i 1) (len $pages) }}
+        {{ $next := index $pages (add $i 1) }}
+        <a rel="next" class="ms-auto" href="{{ $next.RelPermalink }}">Next: {{ (partial "page-metadata.html" $next).linkTitle }} <span aria-hidden="true">&rarr;</span></a>
+      {{ end }}
+    </nav>
+    {{- break -}}
+  {{- end -}}
+{{- end -}}

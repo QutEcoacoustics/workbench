@@ -1,0 +1,3 @@
+{{- /* Renders a term's configured label with no glossary link. Useful where
+       markup is not allowed, such as inside mermaid diagrams. */ -}}
+{{- partial "term-display.html" (dict "key" (.Get 0) "form" (.Get 1 | default "") "position" .Position) -}}

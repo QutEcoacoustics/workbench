@@ -1,0 +1,12 @@
+{{- $key := .key -}}
+{{- $form := .form | default "" -}}
+{{- if not (isset site.Data.glossary $key) -}}
+  {{- errorf "term %q is not defined in data/glossary.yaml at %s" $key .position -}}
+{{- end -}}
+{{- if not (in (slice "" "cap" "plural" "cap-plural") $form) -}}
+  {{- errorf "term form must be cap, plural or cap-plural at %s" .position -}}
+{{- end -}}
+{{- $label := index (site.Params.terms | default dict) $key | default $key -}}
+{{- if strings.HasSuffix $form "plural" }}{{ $label = printf "%ss" $label }}{{ end -}}
+{{- if strings.HasPrefix $form "cap" }}{{ $label = strings.FirstUpper $label }}{{ end -}}
+{{- return $label -}}

@@ -1,0 +1,7 @@
+{{- $pages := slice -}}
+{{- range partial "pages-by-weight.html" (where .Site.Pages "Kind" "in" (slice "section" "page")) -}}
+  {{- $metadata := partial "page-metadata.html" . -}}
+  {{- $section := partial "page-metadata.html" .FirstSection -}}
+  {{- $pages = $pages | append (dict "title" $metadata.title "section" $section.linkTitle "url" .RelPermalink "body" (printf "%s %s" $metadata.description (.Plain | htmlUnescape))) -}}
+{{- end -}}
+{{- $pages | jsonify -}}
