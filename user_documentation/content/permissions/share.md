@@ -36,4 +36,4 @@ has access.
 2. Don't give all signed-in users writer access unless you want all of them
    to be able to annotate.
 
-Public listening does not automatically allow original downloads.
+Public listening does not automatically allow downloading whole original files.

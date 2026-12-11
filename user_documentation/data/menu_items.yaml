@@ -29,3 +29,9 @@ download-recordings:
 download-annotations:
   title: Download Annotations
   icon: file-earmark-arrow-down
+log-in:
+  title: Log in
+  icon: box-arrow-in-right
+register:
+  title: Register
+  icon: person-plus-fill

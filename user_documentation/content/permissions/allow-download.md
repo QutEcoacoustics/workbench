@@ -26,6 +26,6 @@ original file. If you own the project:
 This setting doesn't grant access to the project, allow uploads, or change the
 licence. People must be signed in and have project access; giving **Visitors**
 (people who aren't signed in) reader access does not let them download original
-recordings. On Ecosounds, check the project licence before reusing or
+recordings. Always check the project licence before reusing or
 publishing someone else's audio. Don't assume every public project has the
 same terms.
