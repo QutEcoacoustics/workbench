@@ -130,3 +130,4 @@ dist
 .pnp.*
 *.bkp
 /user_documentation/public
+cms/.hugo_build.lock

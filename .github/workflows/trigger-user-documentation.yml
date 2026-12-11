@@ -1,0 +1,40 @@
+name: Trigger user documentation deployments
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - user_documentation/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trigger-user-documentation
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    name: Deploy ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - QutEcoacoustics/staging.ecosounds.org
+          - QutEcoacoustics/ecosounds.org
+          - QutEcoacoustics/data.acousticobservatory.org
+    steps:
+      - name: Trigger instance deployment
+        env:
+          GH_TOKEN: ${{ secrets.USER_DOCUMENTATION_DISPATCH_TOKEN }}
+          INSTANCE_REPOSITORY: ${{ matrix.repository }}
+        run: >-
+          gh api
+          --method POST
+          -H "Accept: application/vnd.github+json"
+          "/repos/$INSTANCE_REPOSITORY/dispatches"
+          -f event_type=user-documentation-updated
+          -F "client_payload[workbench_ref]=$GITHUB_SHA"

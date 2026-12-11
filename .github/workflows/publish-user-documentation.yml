@@ -1,0 +1,100 @@
+name: Publish user documentation
+
+on:
+  workflow_call:
+    inputs:
+      config_path:
+        description: Path to the instance Hugo configuration in the caller repository
+        required: false
+        default: user_documentation/config.yaml
+        type: string
+      workbench_ref:
+        description: Git ref in the workbench repository that supplies the documentation
+        required: false
+        default: main
+        type: string
+    secrets:
+      netlify_auth_token:
+        required: true
+      netlify_site_id:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout instance repository
+        uses: actions/checkout@v4
+        with:
+          path: instance
+          sparse-checkout: user_documentation
+          persist-credentials: false
+
+      - name: Checkout workbench documentation
+        uses: actions/checkout@v4
+        with:
+          repository: QutEcoacoustics/workbench
+          ref: ${{ inputs.workbench_ref }}
+          path: workbench
+          sparse-checkout: user_documentation
+          persist-credentials: false
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 0.166.0
+          extended: true
+
+      - name: Build user documentation
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+        run: |
+          if [[ ! -f "instance/$CONFIG_PATH" ]]; then
+            echo "::error::Missing instance configuration: $CONFIG_PATH"
+            exit 1
+          fi
+
+          hugo \
+            --source "$GITHUB_WORKSPACE/instance/user_documentation" \
+            --themesDir "$GITHUB_WORKSPACE/workbench" \
+            --config "$GITHUB_WORKSPACE/workbench/user_documentation/config.yaml,$GITHUB_WORKSPACE/instance/$CONFIG_PATH" \
+            --destination "$GITHUB_WORKSPACE/public" \
+            --gc \
+            --minify \
+            --panicOnWarning
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Netlify CLI
+        run: npm install --global netlify-cli@27.27.0
+
+      - name: Publish to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.netlify_auth_token }}
+          NETLIFY_SITE_ID: ${{ secrets.netlify_site_id }}
+        run: >-
+          netlify deploy
+          --prod
+          --dir "$GITHUB_WORKSPACE/public"
+          --message "Publish user documentation from $GITHUB_REPOSITORY@$GITHUB_SHA"
+
+      - name: Report Netlify site
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.netlify_site_id }}
+        run: |
+          echo "Netlify site ID: $NETLIFY_SITE_ID"
+          {
+            echo "## Netlify site"
+            echo
+            echo "- Site ID: \`$NETLIFY_SITE_ID\`"
+            echo
+            echo "Add the documentation custom domain manually in the Netlify UI."
+          } >> "$GITHUB_STEP_SUMMARY"
