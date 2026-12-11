@@ -20,5 +20,5 @@ password.
    this **upload**, not to the whole project.
 
 Keep the connection link, login details and screenshots that show them private.
-Transfer instructions by app: [WinSCP](winscp.md),
-[Cyberduck](cyberduck.md), or [SCP and rclone](command-line.md).
+
+Choose an [SFTP transfer app](software/_index.md) for step-by-step instructions.

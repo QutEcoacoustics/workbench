@@ -1,0 +1,17 @@
+{{- $current := .current -}}
+{{- range partial "pages-by-weight.html" .pages -}}
+  {{ $metadata := partial "page-metadata.html" . }}
+  {{ if .IsSection }}
+    <div class="sidebar-section">
+      <a href="{{ .RelPermalink }}"{{ if .Eq $current }} aria-current="page"{{ end }}>{{ $metadata.linkTitle }}</a>
+      <details{{ if or (.Eq $current) (.IsAncestor $current) }} open{{ end }}>
+        <summary><span class="visually-hidden">Show {{ $metadata.linkTitle }} pages</span></summary>
+        <div class="section-pages">
+          {{ partial "sidebar-pages.html" (dict "pages" .Pages "current" $current) }}
+        </div>
+      </details>
+    </div>
+  {{ else }}
+    <a href="{{ .RelPermalink }}"{{ if .Eq $current }} aria-current="page"{{ end }}>{{ $metadata.linkTitle }}</a>
+  {{ end }}
+{{- end -}}

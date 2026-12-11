@@ -18,7 +18,7 @@ Write user-facing articles in [content/](content/). Keep editorial notes outside
 | ------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Workbench menu item | `Choose {{< menu-item "edit-permissions" >}}.`            | Shows the action's label and icon, not a clickable button. Use **bold** for other controls.                                                                               |
 | Brand name          | `Sign in to {{< brand >}}.`                               | Links to the workbench with its configured article: *the A2O* or *Ecosounds*. Use `{{< brand "cap" >}}` at a sentence start or `{{< brand "bare" >}}` for the name alone. |
-| Client or API link  | `{{< workbench-link "contact-us" >}}`                     | Uses the destination and visible title from [workbench_links.yaml](data/workbench_links.yaml). |
+| Client or API link  | `{{< workbench-link "contact-us" >}}`                     | Uses the destination and visible title from [workbench_links.yaml](data/workbench_links.yaml).                                                                            |
 | Glossary term       | `{{< term "site" "plural" >}}`                            | Links the configured label to its [definition](data/glossary.yaml). Omit the form for singular; other forms are `cap` and `cap-plural`.                                   |
 | Diagram label       | `{{< term-label "site" "plural" >}}`                      | Same forms as `term`, without a link. Use in Mermaid or D2 source.                                                                                                        |
 | Editable diagram    | `{{< drawio "hierarchy" "Project and site hierarchy" >}}` | Loads `hierarchy.drawio.svg` from beside the article's `index.md`. Export the SVG with its editable diagram embedded.                                                     |
@@ -95,7 +95,7 @@ When an article moves, keep the alias with its content. Never reuse it for anoth
 
 ## Development
 
-- **Navigation:** The overview and section indexes show child pages as cards ordered by `weight`, then date and resolved labels for ties. Card titles and descriptions come from front matter. Use `_index.md` for an optional introduction, not a manual contents list. Previous and Next are automatic.
+- **Navigation:** The overview and section indexes show child pages as cards ordered by `weight`, then date and resolved labels for ties. Card titles and descriptions come from front matter. Use `_index.md` for an optional introduction, not a manual contents list. Nested sections form collapsible sidebar groups; the current page's ancestor groups open automatically. Previous and Next follow the same order.
 - **FAQ:** The index shows each question and its Hugo summary, without cards. Put `<!--more-->` on its own line between the short answer and any further detail. A **see more...** link appears only when the summary leaves content out.
 - **Instances:** Override [config.yaml](config.yaml) for each deployment. Set `client_domain`, `api_domain`, and `brand_name`; set `brand_article: "the"` for the A2O and leave it empty for Ecosounds. `primary_color` is a quoted six-digit hex colour. `logo` accepts a path under `static/` or an HTTPS URL. Override `params.terms` to relabel concepts.
 - **Assets:** Keep custom CSS and JavaScript in [assets/](assets/) and load them through Hugo Pipes. Use pinned CDN libraries rather than vendoring. Search uses Hugo's JSON index; no search service or Node build is needed.
@@ -105,4 +105,3 @@ From the repository root:
 1. Preview: `hugo server --source user_documentation`
 2. Check the build: `hugo --source user_documentation --renderToMemory --panicOnWarning`
 3. Build for an instance: `hugo --source user_documentation --config config.yaml,/path/to/instance.yaml`
-4. Test metadata terms (Node.js and Hugo on `PATH`): `node --test user_documentation/tests/metadata.test.cjs`

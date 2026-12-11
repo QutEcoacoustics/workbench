@@ -1,6 +1,6 @@
 ---
-title: Rclone
-description: Transfer recordings from a terminal rclone using your upload's SFTP connection details.
+title: rclone
+description: Transfer recordings from a terminal with rclone using your upload's SFTP connection details.
 weight: 1
 ---
 

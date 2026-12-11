@@ -6,7 +6,7 @@ weight: 40
 
 1. Install [WinSCP](https://winscp.net/eng/download.php). In the batch upload's
    **Windows** tab, open the connection link. If it doesn't open WinSCP, use
-   the [manual SFTP settings](connect.md).
+   the [manual SFTP settings](../connect.md).
 2. In WinSCP's two-panel view, find the files on **your computer** on the left.
    Open the destination on the **server** on the right.
 3. Drag each complete sensor folder across, including its metadata files and
@@ -16,4 +16,4 @@ weight: 40
    Close WinSCP, return to {{< brand >}}, and choose **Finished uploading**.
 
 That button starts the file checks; it does not mean the audio recordings are
-already published. [See the remaining stages](stages.md).
+already published. [See the remaining stages](../stages.md).
