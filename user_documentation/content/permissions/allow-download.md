@@ -1,5 +1,5 @@
 ---
-title: Recording Download permissions
+title: Recording download permissions
 description: "Allow visitors or {term:project} users to download original recordings, not just listen to them."
 weight: 40
 ---
