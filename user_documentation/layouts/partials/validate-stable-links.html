@@ -4,7 +4,7 @@
 {{- else -}}
   {{- $pages := where site.Pages "RelPermalink" "ne" "" -}}
   {{- range $required -}}
-    {{- $owners := where $pages "Aliases" "intersect" (slice .) -}}
+    {{- $owners := where $pages "Params.aliases" "intersect" (slice .) -}}
     {{- if not $owners -}}
       {{- errorf "Missing stable link %q: add it to the target page's aliases (required by data/stable_links.yaml)" . -}}
     {{- else if gt (len $owners) 1 -}}
