@@ -4,8 +4,9 @@ description: "Find a {term:project} and ask its owner for access to private reco
 weight: 20
 ---
 
-Have a link from a colleague? Sign in to the workbench the link belongs to, then
-open it again. A link identifies the project; it does not grant access.
+Have a link from a colleague? For a private project, you need to be both signed in **and** have been granted permission.  
+
+First, make sure you are signed in to {{< brand >}}. If you see *Unauthorized Access*, go to {{< menu-item "log-in" >}}, or if you don't have an account yet, {{< menu-item "register" >}}.
 
 1. If you still cannot open the project, go to {{< menu-item "projects" >}}
    and choose {{< menu-item "request-access" >}}.
