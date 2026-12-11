@@ -1,5 +1,5 @@
 ---
-title: Frequently Asked Questions
+title: Frequently asked questions
 linkTitle: FAQ
 description: Answers about sensor locations, spectrograms, recording licences, reuse of audio and getting support.
 weight: 40

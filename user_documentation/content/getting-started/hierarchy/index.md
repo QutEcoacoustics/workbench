@@ -1,5 +1,5 @@
 ---
-title: Organising Data into a Hierarchy
+title: Organising data into a hierarchy
 linkTitle: Hierarchy
 description: "What {term:project:plural}, {term:region:plural}, {term:site:plural}, and {term:point:plural} are, and how {term:audio-recording:plural} are organised into a hierarchy."
 weight: 10
