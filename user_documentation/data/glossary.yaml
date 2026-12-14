@@ -26,3 +26,4 @@ deployment:
     by the deployer. 
     If a sensors is faulty or fails, its deployment ends,
     and another device may deployed in the same location - that's a new deployment.
+

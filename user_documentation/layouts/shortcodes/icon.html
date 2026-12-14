@@ -1,0 +1,14 @@
+{{- if or .IsNamedParams (ne (len .Params) 1) -}}
+  {{- errorf "icon expects one icon key at %s" .Position -}}
+{{- else -}}
+  {{- $key := .Get 0 -}}
+  {{- with index site.Data.icons $key -}}
+    {{- if or (not .icon) (not .color) (not .label) -}}
+      {{- errorf "icon %q needs an icon name, colour, and accessible label at %s" $key $.Position -}}
+    {{- else -}}
+      <i class="bi bi-{{ .icon }}" style="color: {{ .color }}" role="img" aria-label="{{ .label }}"></i>
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "unknown icon key %q at %s; see data/icons.yaml" $key $.Position -}}
+  {{- end -}}
+{{- end -}}

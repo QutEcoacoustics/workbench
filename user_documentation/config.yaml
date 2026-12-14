@@ -9,6 +9,7 @@ params:
   api_domain: https://api.example.invalid
   primary_color: "#912f00" # Use a quoted six-digit hex color.
   logo: "" # Optional: path under static/ or an absolute HTTPS URL.
+  audio_min_duration_seconds: 30
   # Labels for core concepts. Override per instance to rename a concept
   # in term shortcodes, diagrams, and {term:...} front matter placeholders.
   terms:

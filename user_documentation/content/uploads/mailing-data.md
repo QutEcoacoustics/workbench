@@ -10,7 +10,7 @@ aliases:
 [batch upload](choose.md) suits files you already have
 on a memory card or hard drive. A [streaming upload](stream.md)
 suits a connected recorder that sends new files as it collects them.
-If your connection makes a remote upload impractical, you can
+If your internet connection makes a remote upload impractical, you can
 [arrange to post a hard drive](#post-a-hard-drive) instead.
 
 ## What to send
@@ -65,8 +65,9 @@ incur a fee**.
    so we can interpret the timestamps.
 4. Include your name, email, institution details, and return postal address,
    along with the copyright and attribution details for the audio.
-5. Cushion the drive so it cannot move in transit. **Enclose a reply-paid
+5. Cushion the drive so it cannot move in transit. 
+6. **Enclose a reply-paid
    envelope** addressed to you, large enough for the drive and its protective
    packaging, with return postage covered.
-6. Once we have confirmed the arrangements, send the package to the address
+7. Once we have confirmed the arrangements, send the package to the address
    we gave you.
