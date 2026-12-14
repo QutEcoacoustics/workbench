@@ -1,0 +1,8 @@
+upload-warning:
+  icon: exclamation-circle-fill
+  color: "#eb770a"
+  label: Warning
+upload-error:
+  icon: x-circle-fill
+  color: "#dc3545"
+  label: Error

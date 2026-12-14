@@ -16,10 +16,12 @@ Write user-facing articles in [content/](content/). Keep editorial notes outside
 
 | What you're writing | Example                                                   | When to use it                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workbench menu item | `Choose {{< menu-item "edit-permissions" >}}.`            | Shows the action's label and icon, not a clickable button. Use **bold** for other controls.                                                                               |
+| Workbench menu item | `Choose {{< menu-item "edit-permissions" >}}.`            | Shows the action's label and optional icon, not a clickable button. Use **bold** for other controls.                                                                      |
+| Icon                | `{{< icon "upload-warning" >}}`                            | Uses a configured Bootstrap Icon, colour, and accessible label from [icons.yaml](data/icons.yaml).                                                                       |
 | Brand name          | `Sign in to {{< brand >}}.`                               | Links to the workbench with its configured article: *the A2O* or *Ecosounds*. Use `{{< brand "cap" >}}` at a sentence start or `{{< brand "bare" >}}` for the name alone. |
 | Client or API link  | `{{< workbench-link "contact-us" >}}`                     | Uses the destination and visible title from [workbench_links.yaml](data/workbench_links.yaml).                                                                            |
 | Glossary term       | `{{< term "site" "plural" >}}`                            | Links the configured label to its [definition](data/glossary.yaml). Omit the form for singular; other forms are `cap` and `cap-plural`.                                   |
+| Shared value        | `{{% param "audio_min_duration_seconds" %}}`             | Uses Hugo's built-in shortcode to insert a value from `params` in [config.yaml](config.yaml). Define shared values there instead of repeating them in articles. |
 | Diagram label       | `{{< term-label "site" "plural" >}}`                      | Same forms as `term`, without a link. Use in Mermaid or D2 source.                                                                                                        |
 | Editable diagram    | `{{< drawio "hierarchy" "Project and site hierarchy" >}}` | Loads `hierarchy.drawio.svg` from beside the article's `index.md`. Export the SVG with its editable diagram embedded.                                                     |
 
@@ -38,7 +40,7 @@ it in red; no per-diagram configuration is needed.
 **Adding a menu item:**
 
 1. Find the action in the client's `baw-action-menu`.
-2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and a [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Set `primary: true` only for a highlighted action.
+2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon. Set `primary: true` only for a highlighted action.
 3. Use the key in `menu-item` rather than repeating the label in prose.
 
 ### Terms in front matter

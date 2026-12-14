@@ -4,21 +4,40 @@ description: Find upload connection settings and use SFTP with a desktop app or 
 weight: 30
 ---
 
-SFTP is how you copy files from your computer to an upload. Each upload has
-its own connection details; your password for {{< brand >}} is not the SFTP
-password.
+SFTP (Secure File Transfer Protocol) is a standard way to transfer files securely over the internet.
 
-1. Open {{< menu-item "recording-uploads" >}}, choose your upload and go to **Uploading**.
-2. Open the **Server URL** with an SFTP app, or make a new connection manually.
-   For a manual connection, choose **SFTP**, copy the **host** and **port**
+There are many applications that support SFTP. See [SFTP apps](software/_index.md) for a list of recommended apps.
+
+Every _Upload_ slot on {{< brand >}} has a unique set of connection details: the SFTP username and password are specific to that upload.
+
+> [!TIP]
+> Your password for {{< brand >}} is not the same as an _Upload_ password.
+
+To connect:
+
+1. First install an [SFTP app](software/_index.md) on your computer.
+2. Open your upload
+   1. Choose your project.
+   2. Go to {{< menu-item "recording-uploads" >}},
+   3. Choose your existing upload and {{< menu-item "upload-continue" >}} (or create a {{< menu-item "upload-new" >}}])
+3. **Recommended:** click on the link and your application will open the connection automatically.
+   - OR:
+     - Open your SFTP app, then use the **Server URL** with an SFTP app, or make a new connection manually in your SFTP app.
+     - For a manual connection, choose **SFTP**, copy the **host** and **port**
    from the URL, then enter the **Username** and **Password** shown on that
-   upload. Don't assume the port is 22.
-3. The first time you connect, the app may ask whether to trust the server.
+   upload.
+    - Check that the port is correct - it may not be the default 22.
+4. The first time you connect, the app may ask whether to trust the server.
    Check its identity with the site administrator if you don't recognise it.
    Stop if a previously trusted server's fingerprint unexpectedly changes.
-4. Check that you can see the remote folder list. You are now connected to
+5. Check that you can see the remote folder list. You are now connected to
    this **upload**, not to the whole project.
 
 Keep the connection link, login details and screenshots that show them private.
 
-Choose an [SFTP transfer app](software/_index.md) for step-by-step instructions.
+> [!IMPORTANT]
+> Every upload slot is unique.
+> The upload slots are temporary transfer locations.
+> After the upload slot expires, the connection details will no longer work
+> and you will not be able to see those files again.
+

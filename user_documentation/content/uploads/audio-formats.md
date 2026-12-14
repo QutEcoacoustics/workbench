@@ -5,16 +5,19 @@ weight: 15
 ---
 
 The same formats are accepted for remote uploads and files sent on a hard
-drive. The minimum sample rate for all formats below is **8 kHz**.
+drive. The minimum sample rate for all formats is **8 kHz** and the
+minimum duration is **{{< param "audio_min_duration_seconds" >}} seconds**.
 
-| Format | File extensions         | Requirements or preferences                                  |
-| ------ | ----------------------- | ------------------------------------------------------------ |
-| WAVE   | `.wav`                  | 16-bit PCM                                                   |
-| WAC    | `.wac`                  | WAC-0 encoding preferred                                     |
-| FLAC   | `.flac`                 | Lossless compression                                         |
-| Ogg    | `.ogg`, `.oga`, `.opus` | The audio codec inside the container must also be supported. |
-| WebM   | `.webm`                 | —                                                            |
-| MP3    | `.mp3`                  | 320 kbit/s preferred if recording in MP3.                    |
+| Format | File extensions | Requirements or preferences               |
+| ------ | --------------- | ----------------------------------------- |
+| WAVE   | `.wav`          | 16-bit PCM                                |
+| FLAC   | `.flac`         | Lossless compression                      |
+| Ogg    | `.ogg`          | Supported codecs: Vorbis, Opus, or FLAC   |
+| WebM   | `.webm`         | Supported codecs: Vorbis or Opus          |
+| MP3    | `.mp3`          | 320 kbit/s preferred if recording in MP3. |
+
+> [!NOTE]
+> If you have WAC format recordings, contact us and we may be able to accommodate them.
 
 ## Preferred recordings
 
@@ -27,20 +30,36 @@ collected over months or years by passive, omnidirectional microphones. We prefe
 If your collection differs, {{< workbench-link "contact-us" >}} to discuss
 it before transferring your files.
 
-## Antipatterns
+## Preferred sensors
 
-- Edited or compressed files that reduce audio quality.
-- Short clips of individual calls instead of long, continuous recordings.
-- Uploading duplicated data
-- Lots of small samples files instead of longer continuous recordings.
+{{< brand "cap" >}} is designed to process data produced by commerical passive acoustic sensors,
+such as:
 
-### The many small files problem
+- Wildlife Acoustics Song Meter series
+- Frontier Labs BAR series
+- Audiomoth devices
 
-Every {{< term "audio-recording" >}} generates a file but also:
+If you're not using one of these devices, there is a good chance your recordings
+may still be compatible with our system.
 
-- 2 metadata records in our database
-- A corresponding entry in the file system for each recording
-- N analysis records in our database
-- N analysis result artifacts generated for each recording
+## Minimum metadata requirements
 
-This multiplication of records and files can quickly become unmanageable when dealing with many small audio files. It increases storage requirements, complicates data management, and can slow down analysis workflows. Therefore, it is preferable to upload longer, continuous recordings whenever possible.
+The audio files must contain datestamp in their filename or metadata.
+See [Filenames for audio files](https://openecoacoustics.org/resources/metadata-standard/filenames/)
+for guidance on naming conventions.
+
+Additionally, when ingesting audio files we need you to assign files to a {{< term "site" >}}
+and keep track of the [UTC Offset](./utc-offsets.md) used for each deployment if
+your sensor does not automatically record the UTC offset.
+
+## What to avoid uploading
+
+- Edited or compressed files that reduce audio quality
+- Short clips of individual calls instead of long, continuous recordings
+- Duplicated data
+- Lots of short recordings instead of longer continuous recordings.
+
+> [!IMPORTANT]
+> Every audio file you upload creates multiple background records and analysis files.
+> Uploading lots of short clips slows down processing and makes your data harder to
+> manage, so upload longer, continuous recordings whenever possible.

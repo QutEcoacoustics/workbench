@@ -4,18 +4,38 @@ description: Resolve missing recording locations, unknown times, duplicates and 
 weight: 110
 ---
 
+> [!WARNING]
+> Any file that has a warning or error will be ignored by the upload.
+> Add metadata and {{< menu-item "upload-check-changes" >}} to resolve warnings before confirming the batch.
+
 Open the flagged folder in **Review**. Read the warning before changing a
 setting, replacing a file or asking for help.
 
-| What you see | What it means and what to do |
-| --- | --- |
-| No site or point | {{< brand "cap" >}} has no recording location for this folder. Assign the location, then select **Check changes**. |
-| Unknown time or UTC offset | The filename doesn't identify the recording time or UTC offset. Check the original filename and deployment notes. Set a known missing offset in Review; don't guess one. |
-| Duplicate recording | The same audio may already be in this or an earlier upload. Compare it with the original and the earlier upload report. Renaming an identical recording won't make it new. |
-| Recordings overlap | This is about **time at a location**, not necessarily duplicate content. Check whether two sensors were assigned to the same point. For one sensor, compare the first file's start and duration with the next file's start. |
-| Too short, unreadable or not audio | Keep sensor metadata files with the audio. For a file you expect to be audio, check the original on the card or backup. If it transferred incompletely, use **Upload more files** to replace the bad copy and check again. |
+| What you see                                                 | What to do                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| {{< icon "upload-warning" >}} No site or point               | Assign it in Review, then choose {{< menu-item "upload-check-changes" >}}.                                                                                                                                                                                                               |
+| {{< icon "upload-warning" >}} Missing UTC offset             | Assign it in the review stage. See [UTC offsets](../uploads/utc-offsets) for guidance.                                                                                                                                                                                                   |
+| {{< icon "upload-warning" >}} No recorded date               | The workbench couldn't find a recording time in the file information. If you know the correct time, choose {{< menu-item "upload-more-files" >}} and try adding it to the filename. If the warning remains, contact support.                                                             |
+| {{< icon "upload-warning" >}} Date in the future             | The recorder's clock was probably wrong. If you know the correct start time, choose {{< menu-item "upload-more-files" >}}, rename the file with the correct date and time, then check again. If the date is stored inside the file, or you don't know the correct time, contact support. |
+| {{< icon "upload-warning" >}} Invalid characters in filename | Rename the file to remove the marked characters, then upload it again.                                                                                                                                                                                                                   |
+| {{< icon "upload-error" >}} Duplicate recording              | The same audio is already in this or an earlier upload. Renaming it won't help. Leave it out.                                                                                                                                                                                            |
+| {{< icon "upload-error" >}} Recordings overlap               | Check whether two sensors were assigned to the same site or point. If so, fix the assignment and choose {{< menu-item "upload-check-changes" >}}.                                                                                                                                        |
+| {{< icon "upload-error" >}} Too short                        | The recording is shorter than the minimum length of {{% param "audio_min_duration_seconds" %}} seconds and can't be added.                                                                                                                                                               |
+| {{< icon "upload-error" >}} Empty, unreadable, or not audio  | Check the original file. If it didn't transfer completely, upload a good copy with {{< menu-item "upload-more-files" >}}.                                                                                                                                                                |
+
+> [!CAUTION]
+> Both duplicate recordings and overlapping recordings need careful attention to avoid data inconsistencies.
+> {{< brand >}} will reject **both** copies of the files involved in duplicate or overlapping recordings.
+>
+> If part of a folder contains overlaps or duplicates with another folder, the files that are accepted
+> are not deterministic. It depends on the order in which the files are processed, so you cannot predict 
+> which files will be accepted and which will be rejected.
 
 If the problem involves a batch you've already confirmed, send support the
 upload page link, affected filenames and what the location or time should be.
-Deleting the site and uploading the same files again won't fix the problem:
-the files may still be flagged as duplicates.
+Deleting the site and uploading the same files again won't fix the problem.
+
+> [!TIP]
+> If you encounter problems please  {{< workbench-link "contact-us" >}}
+> before proceeding past the **Review** stage. We're happy to help
+> but uploads are considered final once they move past the **Review** stage.
