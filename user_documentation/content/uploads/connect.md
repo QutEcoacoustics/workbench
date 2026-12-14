@@ -22,7 +22,7 @@ To connect:
    3. Choose your existing upload and {{< menu-item "upload-continue" >}} (or create a {{< menu-item "upload-new" >}}])
 3. **Recommended:** click on the link and your application will open the connection automatically.
    - OR:
-     - Open your SFTP Open, then use the **Server URL** with an SFTP app, or make a new connection manually in your SFTP app.
+     - Open your SFTP app, then use the **Server URL** with an SFTP app, or make a new connection manually in your SFTP app.
      - For a manual connection, choose **SFTP**, copy the **host** and **port**
    from the URL, then enter the **Username** and **Password** shown on that
    upload.

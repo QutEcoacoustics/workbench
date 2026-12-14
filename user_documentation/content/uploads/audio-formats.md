@@ -12,7 +12,7 @@ minimum duration is **{{< param "audio_min_duration_seconds" >}} seconds**.
 | ------ | --------------- | ----------------------------------------- |
 | WAVE   | `.wav`          | 16-bit PCM                                |
 | FLAC   | `.flac`         | Lossless compression                      |
-| Ogg    | `.ogg`          | Supported codecs: Vorbis, Opus, or        |
+| Ogg    | `.ogg`          | Supported codecs: Vorbis, Opus, or FLAC   |
 | WebM   | `.webm`         | Supported codecs: Vorbis or Opus          |
 | MP3    | `.mp3`          | 320 kbit/s preferred if recording in MP3. |
 

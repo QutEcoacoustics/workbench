@@ -85,7 +85,7 @@ The important thing is to always record the local time and corresponding UTC off
 
 Newer sensors, especially those with GPS capabilities, are often automatically aware of the UTC offset based on their location and the current time.
 
-In these cases we should detect that we have enough information to automatically determine the correct UTC offset for each deployment based on the sensor's recorded local time and location.
+In these cases there is probably enough information for the upload process to automatically determine the correct UTC offset.
 
 However, it is still good practice to keep a record of the local time and corresponding UTC offset for each deployment, in case the automatic detection fails or needs verification.
 

@@ -69,7 +69,7 @@ treeView-beta
    Ask for the postal address and confirmation of any charges.
 2. Copy the [complete sensor folders](#folder-layout) to the drive. Keep a
    separate backup. We recommend exFAT for compatibility.
-3. Create a new batch **Upload** in the workbench for the project and site, and link it to the posted hard drive.
+3. Create a new batch **Upload** in the workbench for the project.
 4. Include your name, email, institution details, return postal address, and the upload URL.
 5. Cushion the drive so it cannot move in transit.
 6. **Enclose a reply-paid
@@ -80,7 +80,7 @@ treeView-beta
 8. Email us and notify us:
    - that the drive is on its way
    - its tracking number
-   - and the URL for the upload in the workbench
+   - and the URL for the upload in the workbench you created in step 3
 
 ### What we will do
 
