@@ -1,5 +1,5 @@
 ---
-title: "Organising {term:site:plural}"
+title: "Organisation"
 description: "Do and don't rules for naming {term:site:plural} and keeping one location's {term:audio-recording:plural} together across sensors, deployments, and years."
 weight: 20
 ---
@@ -90,9 +90,9 @@ gantt
 ```
 
 Both sensors contribute to **one stream of
-{{< term "audio-recording" "plural" >}}**, in time order.
+{{< term "audio-recording" "plural" >}}**, in one timeline.
 
-### Don't split a location
+### Don't split a {{< term "site" >}}
 
 Don't create a new {{< term "site" >}} for each deployment, sensor, or year
 at the same location. That splits its recording history and makes long-term
@@ -125,6 +125,48 @@ gantt
 > by any temporal span at any time.
 >
 > Splitting a site by study or year thus breaks the continuity of its recording history and makes our other features (like reports, mapping, and meta-analysis) less effective.
+
+### Don't split a {{< term "region" >}}
+
+Don't create regions for each deployment, sensor, or year within the same geographical area. That splits the recording history of the region and makes long-term comparisons harder.
+
+In this example the user has split the {{< term "region" >}} _North Marsh_ into separate records for each year, instead of keeping one continuous timeline.
+
+```mermaid
+---
+displayMode: compact
+config:
+  gantt:
+    leftPadding: 240
+    useWidth: 800
+---
+gantt
+  accTitle: Don't - split one location into separate {{< term-label "region" "plural" >}}
+  accDescr: Incorrect example. Consecutive deployments at North Marsh are split into separate {{< term-label "region" >}} records by year.
+  title Incorrect - a set of {{< term-label "site" "plural" >}} split into separate {{< term-label "region" "plural" >}}
+  dateFormat YYYY-MM-DD
+  axisFormat %Y
+  tickInterval 12month
+  todayMarker off
+  section North Marsh 2021: Location A
+    Sensor A : crit, split_2021, 2021-01-01, 2021-09-01
+  section North Marsh 2021: Location B
+    Sensor B : crit, split_2021_b, 2021-02-01, 2021-09-01
+  section North Marsh 2021: Location C
+    Sensor C : crit, split_2021_c, 2021-03-01, 2021-09-01
+  section North Marsh 2022: Location A
+    Sensor A : crit, split_2022, 2022-01-01, 2022-09-01
+  section North Marsh 2022: Location B
+    Sensor B : crit, split_2022_b, 2022-02-01, 2022-09-01
+  section North Marsh 2022: Location C
+    Sensor C : crit, split_2022_c, 2022-03-01, 2022-09-01
+  section North Marsh 2023: Location A
+    Sensor A : crit, split_2023, 2023-01-01, 2023-09-01
+  section North Marsh 2023: Location B
+    Sensor B : crit, split_2023_b, 2023-02-01, 2023-09-01
+  section North Marsh 2023: Location C
+    Sensor C : crit, split_2023_c, 2023-03-01, 2023-09-01
+```
 
 ## Do choose a descriptive name
 
