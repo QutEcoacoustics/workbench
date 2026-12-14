@@ -5,18 +5,19 @@ weight: 15
 ---
 
 The same formats are accepted for remote uploads and files sent on a hard
-drive. The minimum sample rate for all formats is **8 kHz**.
+drive. The minimum sample rate for all formats is **8 kHz** and the
+minimum duration is **{{< param "audio_min_duration_seconds" >}} seconds**.
 
-| Format | File extensions         | Requirements or preferences                                  |
-| ------ | ----------------------- | ------------------------------------------------------------ |
-| WAVE   | `.wav`                  | 16-bit PCM                                                   |
-| FLAC   | `.flac`                 | Lossless compression                                         |
-| Ogg    | `.ogg`                  | Supported codecs: Vorbis, Opus, or                           |
-| WebM   | `.webm`                 | Supported codecs: Vorbis or Opus                             |
-| MP3    | `.mp3`                  | 320 kbit/s preferred if recording in MP3.                    |
+| Format | File extensions | Requirements or preferences               |
+| ------ | --------------- | ----------------------------------------- |
+| WAVE   | `.wav`          | 16-bit PCM                                |
+| FLAC   | `.flac`         | Lossless compression                      |
+| Ogg    | `.ogg`          | Supported codecs: Vorbis, Opus, or        |
+| WebM   | `.webm`         | Supported codecs: Vorbis or Opus          |
+| MP3    | `.mp3`          | 320 kbit/s preferred if recording in MP3. |
 
 > [!NOTE]
-> If you have WAC format recordings, contact us and we may be able to accommodate
+> If you have WAC format recordings, contact us and we may be able to accommodate them.
 
 ## Preferred recordings
 
@@ -29,10 +30,36 @@ collected over months or years by passive, omnidirectional microphones. We prefe
 If your collection differs, {{< workbench-link "contact-us" >}} to discuss
 it before transferring your files.
 
+## Preferred sensors
+
+{{< brand "cap" >}} is designed to process data produced by commerical passive acoustic sensors,
+such as:
+
+- Wildlife Acoustics Song Meter series
+- Frontier Labs BAR series
+- Audiomoth devices
+
+If you're not using one of these devices, there is a good chance your recordings
+may still be compatible with our system.
+
+## Minimum metadata requirements
+
+The audio files must contain datestamp in their filename or metadata.
+See [Filenames for audio files](https://openecoacoustics.org/resources/metadata-standard/filenames/)
+for guidance on naming conventions.
+
+Additionally, when ingesting audio files we need you to assign files to a {{< term "site" >}}
+and keep track of the [UTC Offset](./utc-offsets.md) used for each deployment if
+your sensor does not automatically record the UTC offset.
+
 ## What to avoid uploading
 
 - Edited or compressed files that reduce audio quality
 - Short clips of individual calls instead of long, continuous recordings
 - Duplicated data
 - Lots of short recordings instead of longer continuous recordings.
-  - Every audio file you upload creates multiple background records and analysis files. Uploading lots of short clips slows down processing and makes your data harder to manage, so upload longer, continuous recordings whenever possible.
+
+> [!IMPORTANT]
+> Every audio file you upload creates multiple background records and analysis files.
+> Uploading lots of short clips slows down processing and makes your data harder to
+> manage, so upload longer, continuous recordings whenever possible.

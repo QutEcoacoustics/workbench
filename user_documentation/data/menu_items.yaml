@@ -35,3 +35,34 @@ log-in:
 register:
   title: Register
   icon: person-plus-fill
+upload-continue:
+  title: Continue
+  icon: ~
+  primary: true
+upload-new:
+  title: New Upload
+  icon: cloud-arrow-up
+  primary: true
+upload-check-changes:
+  title: Check changes
+  icon: ~
+  primary: true
+upload-more-files:
+  title: Upload more files
+  icon: ~
+  primary: true
+upload-continue-without-checking-changes:
+  title: Continue without checking changes
+  icon: ~
+  warning: true
+upload-batch:
+  title: Upload batch
+  icon: ~
+  primary: true
+upload-finished-uploading:
+  title: Finished uploading
+  icon: ~
+  primary: true
+upload-uploaded-recordings:
+  title: Uploaded Recordings
+  icon: ~

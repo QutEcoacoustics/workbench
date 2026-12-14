@@ -15,22 +15,20 @@ have a **public location** that differs from its **recorded coordinates**.
 | A project owner or workbench administrator                                   | The recorded latitude and longitude, if supplied. |
 | Anyone else with access, including readers, writers, and signed-out visitors | The public location, if one is shown.             |
 
-
 ## What the public sees
 
-- **By default**, the workbench generates a nearby point, typically within a
+- **By default**, the workbench generates a nearby set of coordinates, typically within a
   few hundred metres of the sensor. It stays the same between visits and is
   recalculated if the recorded coordinates change.
-- **A custom point** lets a project owner choose what to show instead. It
+- **A custom set of coordinates** lets a project owner choose what to show instead. It
   need not be near the sensor and does not move when the recorded coordinates
   change.
-- **No point** is shown if the owner chooses a custom public location but
+- **No coordinates** are shown if the owner chooses a custom public location but
   leaves its coordinates blank.
 
-
 > [!NOTE]
-> Custom public locations are not available in the UI and must be set through the API. The feature is coming soon.
-
+> Custom public locations are not available in the UI and must be set through the API.
+> The custom public location feature will be available in the UI in a future release.
 
 > [!IMPORTANT]
 > Location obfuscation does not remove GPS metadata from original audio files.

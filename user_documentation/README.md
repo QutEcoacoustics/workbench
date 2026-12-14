@@ -16,7 +16,7 @@ Write user-facing articles in [content/](content/). Keep editorial notes outside
 
 | What you're writing | Example                                                   | When to use it                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workbench menu item | `Choose {{< menu-item "edit-permissions" >}}.`            | Shows the action's label and icon, not a clickable button. Use **bold** for other controls.                                                                               |
+| Workbench menu item | `Choose {{< menu-item "edit-permissions" >}}.`            | Shows the action's label and optional icon, not a clickable button. Use **bold** for other controls.                                                                      |
 | Icon                | `{{< icon "upload-warning" >}}`                            | Uses a configured Bootstrap Icon, colour, and accessible label from [icons.yaml](data/icons.yaml).                                                                       |
 | Brand name          | `Sign in to {{< brand >}}.`                               | Links to the workbench with its configured article: *the A2O* or *Ecosounds*. Use `{{< brand "cap" >}}` at a sentence start or `{{< brand "bare" >}}` for the name alone. |
 | Client or API link  | `{{< workbench-link "contact-us" >}}`                     | Uses the destination and visible title from [workbench_links.yaml](data/workbench_links.yaml).                                                                            |
@@ -40,7 +40,7 @@ it in red; no per-diagram configuration is needed.
 **Adding a menu item:**
 
 1. Find the action in the client's `baw-action-menu`.
-2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and a [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Set `primary: true` only for a highlighted action.
+2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon. Set `primary: true` only for a highlighted action.
 3. Use the key in `menu-item` rather than repeating the label in prose.
 
 ### Terms in front matter

@@ -1,7 +1,7 @@
 ---
 title: Streaming uploads
 description: Connect a recorder to stream complete audio files automatically as they are produced.
-weight: 90
+weight: 900
 ---
 
 Use **Start streaming upload** for a recorder or automated process that sends

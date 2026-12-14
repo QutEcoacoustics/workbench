@@ -137,6 +137,9 @@ pre.mermaid .grid text { font-size: .875rem; }
 .topic-card h3 { margin-top: .55rem; }
 .topic-card a { color: var(--docs-ink); text-decoration: none; }
 .topic-card:hover, .topic-card:focus-within { border-color: var(--docs-primary); }
+.docs-menu-item-warning {
+    background: var(--bs-warning);
+}
 .callout {
   --callout-accent: var(--bs-info);
   --callout-text: var(--bs-info-text-emphasis);

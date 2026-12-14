@@ -6,10 +6,7 @@ aliases:
   - /mailing-data/
 ---
 
-**Remote upload is the preferred way to send audio.** A
-[batch upload](choose.md) suits files you already have
-on a memory card or hard drive. A [streaming upload](stream.md)
-suits a connected recorder that sends new files as it collects them.
+**Remote upload is the preferred way to send audio.**
 If your internet connection makes a remote upload impractical, you can
 [arrange to post a hard drive](#post-a-hard-drive) instead.
 
@@ -38,36 +35,63 @@ The same layout applies to remote transfers and hard drives sent by post.
 For example, one sensor at Boardwalk used two SD cards. The names *inside*
 each card folder are examples; your sensor may use different names.
 
-```text
-Boardwalk/
-|-- SD Card A/
-|   |-- AUDIO/
-|   |   `-- 20250403T063000+1000.wav
-|   `-- STATUS.TXT
-`-- SD Card B/
-    |-- AUDIO/
-    |   `-- 20250404T063000+1000.wav
-    `-- STATUS.TXT
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+---
+treeView-beta
+  accTitle: An example folder layout
+  2023/
+   Boardwalk/
+      "SD Card A/"
+         AUDIO/
+            20250403T063000+1000.wav
+         STATUS.TXT
+      "SD Card B/"
+         AUDIO/
+            20250404T063000+1000.wav
+         STATUS.TXT
+   North Marsh/
+      20250405T063000+1000.wav
+      ...
+      STATUS.TXT
 ```
 
 ## Post a hard drive
 
-Sending a hard drive (HDD) is an alternative to remote upload and **may
-incur a fee**.
+> [!WARNING]
+> Mailing a hard drive may incur a fee in the future.
 
 1. **Before posting anything, {{< workbench-link "contact-us" >}}.**
    Send your {{< term "project" >}} link and an estimate of the data size.
    Ask for the postal address and confirmation of any charges.
 2. Copy the [complete sensor folders](#folder-layout) to the drive. Keep a
    separate backup. We recommend exFAT for compatibility.
-3. Identify the project and {{< term "site" >}} for each folder, either in the
-   folder names or in a separate file. Include the recorder's clock setting
-   so we can interpret the timestamps.
-4. Include your name, email, institution details, and return postal address,
-   along with the copyright and attribution details for the audio.
-5. Cushion the drive so it cannot move in transit. 
+3. Create a new batch **Upload** in the workbench for the project and site, and link it to the posted hard drive.
+4. Include your name, email, institution details, return postal address, and the upload URL.
+5. Cushion the drive so it cannot move in transit.
 6. **Enclose a reply-paid
    envelope** addressed to you, large enough for the drive and its protective
    packaging, with return postage covered.
 7. Once we have confirmed the arrangements, send the package to the address
    we gave you.
+8. Email us and notify us:
+   - that the drive is on its way
+   - its tracking number
+   - and the URL for the upload in the workbench
+
+### What we will do
+
+Once we receive the hard drive, we will:
+
+1. Verify the contents of the drive against the information you provided.
+2. Transfer the data to the **Upload** you told us about.
+3. Notify you so you can **finish the upload process** in the workbench yourself.
+4. Wait until the upload is complete in the workbench.
+5. Return the hard drive to you using the reply-paid envelope you provided.
+
+We **only** do the data transfer for you - just the **uploading** step.
+We won't look at the files or folders or attempt to match them to any specific project or site, or fill in
+any metadata.
