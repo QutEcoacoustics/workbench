@@ -21,5 +21,5 @@ not have permission to upload, you will not see the
    owner to check your role. A project owner can either elevate your permission level or alternatively
    they can handle the upload instead of you.
 
-Once you can select {{< menu-item "new-upload" >}}, [choose the type of upload](/uploads/choose.md).
+Once you can select {{< menu-item "new-upload" >}}, [choose the type of upload](/uploads/upload-types.md).
 Enabling uploads on one project does not enable them on another.

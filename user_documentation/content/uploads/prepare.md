@@ -5,7 +5,7 @@ weight: 20
 ---
 
 > [!NOTE]
-> This is relevant to [batch](choose.md) uploading only.
+> This is relevant to [batch](upload-types.md) uploading only.
 
 1. Follow the [sensor folder layout](mailing-data.md#folder-layout):
    keep each sensor's audio and metadata together, with the original filenames

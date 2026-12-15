@@ -2,6 +2,8 @@
 title: Upload types
 description: Choose a batch upload for files already recorded or a streaming upload for a connected recorder.
 weight: 10
+aliases:
+  - /uploads/choose/
 ---
 
 Open the project and choose {{< menu-item "recording-uploads" >}}, then {{< menu-item "new-upload" >}}.
