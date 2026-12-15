@@ -58,6 +58,7 @@ description: "Keep each {term:site}'s {term:audio-recording:plural} together."
 - Quote the whole YAML value. Unknown terms, invalid forms, and malformed placeholders fail the build.
 - Labels are replaced in headings, browser titles, navigation, cards, FAQ entries, search, and RSS. URLs and aliases do not change.
 - Only marked terms are replaced. Keep literal names when discussing terminology on other workbenches.
+- Use `{brand}`, `{brand:cap}`, or `{brand:bare}` for the workbench name, as with the `brand` shortcode. In front matter it is plain text, not a link.
 
 ## Alerts
 

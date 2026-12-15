@@ -1,9 +1,16 @@
 {{- $metadata := dict -}}
 {{- $pattern := `\{term:([a-z][a-z0-9-]*)(:([a-z-]+))?\}` -}}
+{{- $brandPattern := `\{brand(:(cap|bare))?\}` -}}
 {{- range $field, $value := dict "title" .Title "linkTitle" .LinkTitle "description" .Description -}}
   {{- $position := printf "%s (%s)" $.Path $field -}}
   {{- if strings.Contains (replaceRE $pattern "" $value) "{term:" -}}
     {{- errorf "invalid term placeholder at %s; use {term:site} or {term:site:plural}" $position -}}
+  {{- end -}}
+  {{- if strings.Contains (replaceRE $brandPattern "" $value) "{brand" -}}
+    {{- errorf "invalid brand placeholder at %s; use {brand}, {brand:cap}, or {brand:bare}" $position -}}
+  {{- end -}}
+  {{- range findRESubmatch $brandPattern $value -}}
+    {{- $value = replace $value (index . 0) (partial "brand-label.html" (index . 2)) -}}
   {{- end -}}
   {{- range findRESubmatch $pattern $value -}}
     {{- $label := partial "term-display.html" (dict "key" (index . 1) "form" (index . 3) "position" $position) -}}

@@ -4,6 +4,14 @@ edit-project:
 edit-permissions:
   title: Edit permissions
   icon: key
+new-project:
+  title: New Project
+  icon: plus
+  primary: true
+new-site:
+  title: New Site
+  icon: plus
+  primary: true
 projects:
   title: Projects
   icon: globe-asia-australia
