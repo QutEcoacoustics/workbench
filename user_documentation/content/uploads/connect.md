@@ -19,7 +19,7 @@ To connect:
 2. Open your upload
    1. Choose your project.
    2. Go to {{< menu-item "recording-uploads" >}},
-   3. Choose your existing upload and {{< menu-item "upload-continue" >}} (or create a {{< menu-item "upload-new" >}}])
+   3. Choose your existing upload and {{< menu-item "upload-continue" >}} (or create a {{< menu-item "upload-new" >}})
 3. **Recommended:** click on the link and your application will open the connection automatically.
    - OR:
      - Open your SFTP app, then use the **Server URL** with an SFTP app, or make a new connection manually in your SFTP app.

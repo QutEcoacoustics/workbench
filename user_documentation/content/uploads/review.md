@@ -23,7 +23,7 @@ Most warnings can be fixed by adding these two pieces of metadata:
 2. Set the **UTC offset** to the time used by the **recorder's clock**. For
    example, if it stayed on UTC+10 all summer, choose `+10:00` even if local
    wall clocks moved forward. Check deployment notes if you are unsure.
-   See [UTC offsets](../uploads/utc-offsets) for guidance if you are unsure.
+   See [UTC offsets](utc-offsets.md) for guidance if you are unsure.
 
 Use **Recursive** only if the same location and offset apply to **every**
    folder below the one you specified metadata for. Don't apply one setting to a whole drive containing

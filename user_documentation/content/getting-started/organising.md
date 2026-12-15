@@ -61,7 +61,7 @@ gantt
   - Accurate metadata ensures collected data is useful
   - Helps maintain consistency across different deployments and sensors
   - Location data is fed to analyses and visualisations, improving the accuracy and relevance of results
-  - Location data is protected! There is no reason to withhold accurate coordinates from the {{< term "site" >}} metadata. See [Location Obfuscation](/data-sensitivity/location-obfuscation)
+  - Location data is protected! There is no reason to withhold accurate coordinates from the {{< term "site" >}} metadata. See [Location Obfuscation](/data-sensitivity/location-obfuscation.md)
 - Choose a timezone for your {{< term "site" >}}
 
 ## Do keep recordings together

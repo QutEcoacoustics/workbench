@@ -49,7 +49,7 @@ See [Filenames for audio files](https://openecoacoustics.org/resources/metadata-
 for guidance on naming conventions.
 
 Additionally, when ingesting audio files we need you to assign files to a {{< term "site" >}}
-and keep track of the [UTC Offset](./utc-offsets.md) used for each deployment if
+and keep track of the [UTC Offset](utc-offsets.md) used for each deployment if
 your sensor does not automatically record the UTC offset.
 
 ## What to avoid uploading
