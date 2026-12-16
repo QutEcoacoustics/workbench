@@ -1,76 +1,72 @@
-edit-project:
+project-edit:
   title: Edit this project
   icon: pencil-square
-edit-permissions:
+permissions-edit:
   title: Edit permissions
   icon: key
-new-project:
+project-new:
   title: New Project
   icon: plus
-  primary: true
-new-site:
+  class: primary
+site-new:
   title: New Site
   icon: plus
-  primary: true
-projects:
+  class: primary
+project-list:
   title: Projects
   icon: globe-asia-australia
-request-access:
+access-request:
   title: Request access
   icon: key
-audio-recordings:
+recordings-list:
   title: Audio Recordings
   icon: file-zip
-my-profile:
+profile-view:
   title: My Profile
   icon: person-fill
-recording-uploads:
+upload-list:
   title: Recording Uploads
   icon: cloud
-new-upload:
-  title: New Upload
-  icon: cloud-arrow-up
-  primary: true
-download-recordings:
+recordings-download:
   title: Download Recordings
   icon: file-earmark-arrow-down
-download-annotations:
+annotations-download:
   title: Download Annotations
   icon: file-earmark-arrow-down
-log-in:
+account-log-in:
   title: Log in
   icon: box-arrow-in-right
-register:
+account-register:
   title: Register
   icon: person-plus-fill
 upload-continue:
   title: Continue
   icon: ~
-  primary: true
+  class: primary
 upload-new:
   title: New Upload
   icon: cloud-arrow-up
-  primary: true
+  class: primary
 upload-check-changes:
   title: Check changes
   icon: ~
-  primary: true
-upload-more-files:
+  class: primary
+upload-add-more-files:
   title: Upload more files
   icon: ~
-  primary: true
+  class: primary
 upload-continue-without-checking-changes:
   title: Continue without checking changes
   icon: ~
-  warning: true
-upload-batch:
+  class: warning
+upload-start-batch:
   title: Upload batch
   icon: ~
-  primary: true
-upload-finished-uploading:
+  class: primary
+upload-finish:
   title: Finished uploading
   icon: ~
-  primary: true
-upload-uploaded-recordings:
+  class: primary
+upload-view-recordings:
   title: Uploaded Recordings
   icon: ~

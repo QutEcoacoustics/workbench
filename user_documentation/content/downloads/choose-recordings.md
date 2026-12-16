@@ -6,7 +6,7 @@ weight: 20
 
 1. Sign in to {{< brand >}} and open the project, site, or point you want. Starting at a
    **point** limits the selection to that recording location.
-2. Choose {{< menu-item "download-recordings" >}}. Use **Filter by date** to set the period.
+2. Choose {{< menu-item "recordings-download" >}}. Use **Filter by date** to set the period.
    The dates here use **UTC**: if a local morning is missing, widen the date
    range by a day and check the results.
 3. To select a daily window, choose **Filter by time of day**. A recording

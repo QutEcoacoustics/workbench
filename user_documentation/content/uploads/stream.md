@@ -15,7 +15,7 @@ can fill in missing dates or assign a folder later.
    For example, `20250403T063000+1000.wav` means 3 April 2025 at 06:30, ten
    hours ahead of UTC. Use the actual recorder offset, not the offset in this
    example. See the [recording filename guide](https://github.com/ecoacoustics/metadata-standard/blob/master/filenames.md).
-4. Check {{< menu-item "audio-recordings" >}} for the test file. An accepted file disappears
+4. Check {{< menu-item "recordings-list" >}} for the test file. An accepted file disappears
    from the SFTP folder; that is normal. Duplicate or corrupt files are
    rejected. Check the first result before leaving the recorder unattended.
 

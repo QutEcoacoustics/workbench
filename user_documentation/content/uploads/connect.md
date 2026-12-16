@@ -18,7 +18,7 @@ To connect:
 1. First install an [SFTP app](software/_index.md) on your computer.
 2. Open your upload
    1. Choose your project.
-   2. Go to {{< menu-item "recording-uploads" >}},
+   2. Go to {{< menu-item "upload-list" >}},
    3. Choose your existing upload and {{< menu-item "upload-continue" >}} (or create a {{< menu-item "upload-new" >}})
 3. **Recommended:** click on the link and your application will open the connection automatically.
    - OR:

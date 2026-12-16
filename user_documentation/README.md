@@ -40,8 +40,9 @@ it in red; no per-diagram configuration is needed.
 **Adding a menu item:**
 
 1. Find the action in the client's `baw-action-menu`.
-2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon. Set `primary: true` only for a highlighted action.
-3. Use the key in `menu-item` rather than repeating the label in prose.
+2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon.
+3. Set `class` to match the button in the client. Use `theme` for the workbench gradient or `primary` for Bootstrap blue. The other Bootstrap options are `secondary`, `success`, `danger`, `warning`, and `info`. Prefix any of the seven with `outline-` for an outline, e.g. `class: outline-primary`. Omit `class` for a neutral menu item.
+4. Use the key in `menu-item` rather than repeating the label in prose.
 
 ### Terms in front matter
 

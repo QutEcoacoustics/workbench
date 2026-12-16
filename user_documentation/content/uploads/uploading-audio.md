@@ -13,16 +13,16 @@ Before you upload:
 ## Start an upload
 
 1. Sign in to {{< brand >}}.
-2. Choose {{< menu-item "projects" >}}.
+2. Choose {{< menu-item "project-list" >}}.
 3. Choose an existing {{< term "project" >}}, or choose
-   {{< menu-item "new-project" >}} and enter the project details.
+   {{< menu-item "project-new" >}} and enter the project details.
 4. Add or select the
    {{< term "site" "plural" >}} or {{< term "point" "plural" >}} where the
-   recordings were made. Choose {{< menu-item "new-site" >}} to add a
+   recordings were made. Choose {{< menu-item "site-new" >}} to add a
    {{< term "site" >}} that is missing.
 5. Open the {{< term "project" >}} and choose
-   {{< menu-item "recording-uploads" >}}.
-6. Choose {{< menu-item "new-upload" >}}.
+   {{< menu-item "upload-list" >}}.
+6. Choose {{< menu-item "upload-new" >}}.
 7. [Choose the upload type](upload-types.md).
 
 ## Transfer the files
