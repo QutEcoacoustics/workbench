@@ -33,7 +33,7 @@ Use **Recursive** only if the same location and offset apply to **every**
 
 1. Choose {{< menu-item "upload-check-changes" >}}. This takes you back to the previous metadata extraction step,
   which checks if we have enough metadata and resolves the warnings based on the location and UTC metadata you supplied.
-2. If files need replacing or regrouping, choose {{< menu-item "upload-more-files" >}}
+2. If files need replacing or regrouping, choose {{< menu-item "upload-add-more-files" >}}
    to return to the transfer stage.
 3. Once the locations, times and file counts are correct, choose {{< menu-item "upload-continue" >}}
    and confirm. Files with errors may be left out; continuing is not a way to

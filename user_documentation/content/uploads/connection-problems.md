@@ -6,7 +6,7 @@ weight: 100
 
 | What you see | What to try |
 | --- | --- |
-| No {{< menu-item "new-upload" >}} button | Check [both upload permissions](/permissions/allow-upload.md). |
+| No {{< menu-item "upload-new" >}} button | Check [both upload permissions](/permissions/allow-upload.md). |
 | The connection link does nothing | Open WinSCP or Cyberduck yourself. Create an **SFTP** connection using the host, port, username and password from this upload. |
 | The app rejects the login | Reopen the current upload in {{< brand >}}. Use its SFTP login details, not your personal account or a saved login for another batch. A batch in **Review** is not accepting transfers; use **Upload more files** first. |
 | The connection times out | Check the host and port. If you are on a managed network, ask your IT team if outgoing SFTP to that host and port is allowed. Don't send them your upload password. |

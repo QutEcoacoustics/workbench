@@ -6,7 +6,7 @@ aliases:
   - /uploads/choose/
 ---
 
-Open the project and choose {{< menu-item "recording-uploads" >}}, then {{< menu-item "new-upload" >}}.
+Open the project and choose {{< menu-item "upload-list" >}}, then {{< menu-item "upload-new" >}}.
 
 | Choose                     | Use it when                                                                       | What happens                                                                                                            |
 | -------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |

@@ -5,8 +5,10 @@
   {{- with index site.Data.menu_items $key -}}
     {{- if not .title -}}
       {{- errorf "menu-item %q needs a title at %s" $key $.Position -}}
+    {{- else if and (isset . "class") (not (findRE `^(outline-)?(theme|primary|secondary|success|danger|warning|info)$` .class)) -}}
+      {{- errorf "menu-item %q has unsupported class %q at %s" $key .class $.Position -}}
     {{- else -}}
-      <span class="docs-menu-item rounded{{ if .warning }} docs-menu-item-warning{{ else if .primary }} docs-menu-item-primary{{ end }}">{{ with .icon }}<i class="bi bi-{{ . }}" aria-hidden="true"></i> {{ end }}{{ .title }}</span>
+      <span class="docs-menu-item rounded btn-{{ .class | default "light" }}">{{ with .icon }}<i class="bi bi-{{ . }}" aria-hidden="true"></i> {{ end }}{{ .title }}</span>
     {{- end -}}
   {{- else -}}
     {{- errorf "unknown menu-item key %q at %s; see data/menu_items.yaml" $key $.Position -}}

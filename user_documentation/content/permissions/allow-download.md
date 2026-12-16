@@ -16,7 +16,7 @@ can download it.
 To download the original file, a user must have the appropriate permissions for the
 original file. If you own the project:
 
-1. Open {{< menu-item "edit-project" >}} and find **Allow whole audio recording downloads**.
+1. Open {{< menu-item "project-edit" >}} and find **Allow whole audio recording downloads**.
 2. Choose the **lowest** role that should be able to download: **Owner**,
    **Writers**, or **Readers**. Choosing **Writers**, for example, allows
    writers and owners, but not readers. **Disallow All Users** turns off
