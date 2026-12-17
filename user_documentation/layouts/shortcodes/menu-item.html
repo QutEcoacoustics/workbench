@@ -2,7 +2,7 @@
   {{- errorf "menu-item expects one menu key at %s" .Position -}}
 {{- else -}}
   {{- $key := .Get 0 -}}
-  {{- with index site.Data.menu_items $key -}}
+  {{- with index hugo.Data.menu_items $key -}}
     {{- if not .title -}}
       {{- errorf "menu-item %q needs a title at %s" $key $.Position -}}
     {{- else if and (isset . "class") (not (findRE `^(outline-)?(theme|primary|secondary|success|danger|warning|info)$` .class)) -}}

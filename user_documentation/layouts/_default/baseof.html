@@ -7,7 +7,7 @@
   {{- errorf "params.primary_color must be a quoted six-digit hex colour, e.g. \"#075c92\"" -}}
 {{- end -}}
 <!doctype html>
-<html lang="{{ .Site.LanguageCode | default "en-au" }}">
+<html lang="{{ .Site.Language.Locale | default "en-au" }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
         {{- end }}
       {{- end }}
     {{- end }}
-    {{- with resources.Get "js/docs.js" | js.Build (dict "format" "esm" "externals" (slice "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.basic.min.mjs")) }}
+    {{- with resources.Get "js/docs.js" | js.Build (dict "format" "esm") }}
       {{- if eq hugo.Environment "development" }}
         <script src="{{ .RelPermalink }}" type="module"></script>
       {{- else }}
@@ -48,8 +48,11 @@
             {{ $brand }}
           {{ end }}
         </a>
-        {{ with .Site.Home.OutputFormats.Get "JSON" }}
-          <div class="docs-search" role="search" data-index="{{ .RelPermalink }}" hidden>
+        {{ with site.SearchClient }}
+          {{- $client := . }}
+          {{- if ne hugo.Environment "development" }}{{ $client = $client | minify | fingerprint }}{{ end }}
+          <script id="search-labels" type="application/json">{{ partialCached "placeholder-labels.html" site }}</script>
+          <div class="docs-search" role="search" data-search-client="{{ $client.RelPermalink }}" hidden>
             <label class="visually-hidden" for="docs-query">Search</label>
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>

@@ -102,9 +102,10 @@ When an article moves, keep the alias with its content. Never reuse it for anoth
 - **Navigation:** The overview and section indexes show child pages as cards ordered by `weight`, then date and resolved labels for ties. Card titles and descriptions come from front matter. Use `_index.md` for an optional introduction, not a manual contents list. Nested sections form collapsible sidebar groups; the current page's ancestor groups open automatically. Previous and Next follow the same order.
 - **FAQ:** The index shows each question and its Hugo summary, without cards. Put `<!--more-->` on its own line between the short answer and any further detail. A **see more...** link appears only when the summary leaves content out.
 - **Instances:** Override [config.yaml](config.yaml) for each deployment. Set `client_domain`, `api_domain`, and `brand_name`; set `brand_article: "the"` for the A2O and leave it empty for Ecosounds. `primary_color` is a quoted six-digit hex colour. `logo` accepts a path under `static/` or an HTTPS URL. Override `params.terms` to relabel concepts.
-- **Assets:** Keep custom CSS and JavaScript in [assets/](assets/) and load them through Hugo Pipes. Use pinned CDN libraries rather than vendoring. Search uses Hugo's JSON index; no search service or Node build is needed.
+- **Assets:** Keep custom CSS and JavaScript in [assets/](assets/) and load them through Hugo Pipes. Use pinned CDN libraries rather than vendoring.
+- **Search:** Hugo's [built-in search](https://gohugo.io/configuration/search/) indexes sections and articles, configured under `search` in [config.yaml](config.yaml). [docs.js](assets/js/docs.js) loads Hugo's search client on first use; no search service or Node build is needed. Hugo indexes front matter before placeholders are replaced, so the script shows resolved labels and also searches for the term keys behind renamed labels. It reads the labels from the `search-labels` JSON script element. Up and Down move between the search box and results.
 
-From the repository root:
+From the repository root, with Hugo 0.172 or later:
 
 1. Preview: `hugo server --source user_documentation`
 2. Check the build: `hugo --source user_documentation --renderToMemory --panicOnWarning`

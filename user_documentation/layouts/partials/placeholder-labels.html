@@ -1,0 +1,16 @@
+{{- /* Maps each {term:…} and {brand…} front matter placeholder to its label, for text Hugo publishes unresolved. */ -}}
+{{- $labels := dict -}}
+{{- range $key, $_ := hugo.Data.glossary -}}
+  {{- range $form := slice "" "cap" "plural" "cap-plural" -}}
+    {{- $placeholder := printf "{term:%s}" $key -}}
+    {{- with $form }}{{ $placeholder = printf "{term:%s:%s}" $key . }}{{ end -}}
+    {{- $label := partial "term-display.html" (dict "key" $key "form" $form "position" "placeholder-labels.html") -}}
+    {{- $labels = merge $labels (dict $placeholder $label) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $form := slice "" "cap" "bare" -}}
+  {{- $placeholder := "{brand}" -}}
+  {{- with $form }}{{ $placeholder = printf "{brand:%s}" . }}{{ end -}}
+  {{- $labels = merge $labels (dict $placeholder (partial "brand-label.html" $form)) -}}
+{{- end -}}
+{{- return $labels -}}

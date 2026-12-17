@@ -1,6 +1,6 @@
 {{- $name := . -}}
 {{- $target := dict -}}
-{{- with index site.Data.workbench_links $name -}}
+{{- with index hugo.Data.workbench_links $name -}}
   {{- if not (in (slice "client" "api") .type) -}}
     {{- errorf "workbench-link %q: type must be client or api in data/workbench_links.yaml" $name -}}
   {{- else if or (not .title) (not (strings.HasPrefix (.path | default "") "/")) (strings.HasPrefix (.path | default "") "//") -}}

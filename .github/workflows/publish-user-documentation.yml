@@ -57,7 +57,7 @@ jobs:
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 0.166.0
+          hugo-version: 0.172.3
           extended: true
 
       - name: Build user documentation
@@ -85,6 +85,10 @@ jobs:
 
       - name: Install Netlify CLI
         run: npm install --global netlify-cli@27.27.0
+
+      # Netlify CLI reads netlify.toml from its working directory, not from --dir.
+      - name: Add Netlify configuration
+        run: cp "$GITHUB_WORKSPACE/workbench/user_documentation/netlify.toml" "$GITHUB_WORKSPACE/netlify.toml"
 
       - name: Publish to Netlify
         env:

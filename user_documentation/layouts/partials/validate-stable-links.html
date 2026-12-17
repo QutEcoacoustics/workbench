@@ -1,4 +1,4 @@
-{{- $required := site.Data.stable_links -}}
+{{- $required := hugo.Data.stable_links -}}
 {{- if not (reflect.IsSlice $required) -}}
   {{- errorf "data/stable_links.yaml must contain a list of required alias paths" -}}
 {{- else -}}

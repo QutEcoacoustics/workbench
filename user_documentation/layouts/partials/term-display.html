@@ -1,6 +1,6 @@
 {{- $key := .key -}}
 {{- $form := .form | default "" -}}
-{{- if not (isset site.Data.glossary $key) -}}
+{{- if not (isset hugo.Data.glossary $key) -}}
   {{- errorf "term %q is not defined in data/glossary.yaml at %s" $key .position -}}
 {{- end -}}
 {{- if not (in (slice "" "cap" "plural" "cap-plural") $form) -}}

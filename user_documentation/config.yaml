@@ -1,6 +1,10 @@
 baseURL: https://docs.example.invalid/
-languageCode: en-au
+locale: en-au
 title: Acoustic Workbench Docs
+
+module:
+  hugoVersion:
+    min: "0.172.0"
 
 params:
   brand_name: Acoustic Workbench
@@ -20,5 +24,7 @@ params:
     audio-recording: audio recording
     annotation: annotation
 
-outputs:
-  home: [HTML, RSS, JSON]
+search:
+  enable: true
+  includes:
+    - kind: "{page,section}"

@@ -2,7 +2,7 @@
   {{- errorf "icon expects one icon key at %s" .Position -}}
 {{- else -}}
   {{- $key := .Get 0 -}}
-  {{- with index site.Data.icons $key -}}
+  {{- with index hugo.Data.icons $key -}}
     {{- if or (not .icon) (not .color) (not .label) -}}
       {{- errorf "icon %q needs an icon name, colour, and accessible label at %s" $key $.Position -}}
     {{- else -}}
