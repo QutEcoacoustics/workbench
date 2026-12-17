@@ -19,6 +19,20 @@ params:
     point: point
     audio-recording: audio recording
     annotation: annotation
+    api: API
+    api-token: API token
+    batch-upload: batch upload
+    csv: CSV
+    location-obfuscation: location obfuscation
+    lossless-compression: lossless compression
+    original-recording: original recording
+    sample-rate: sample rate
+    sftp: SFTP
+    streaming-upload: streaming upload
+    time-zone: time zone
+    utc: UTC
+    utc-offset: UTC offset
+    upload-slot: upload slot
 
 outputs:
   home: [HTML, RSS, JSON]
