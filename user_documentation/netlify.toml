@@ -1,5 +1,11 @@
 # The publish workflow copies this file next to each instance deploy, so its
 # headers apply to every instance. Build settings only apply to Netlify builds.
+
+[build]
+command = "hugo --minify"
+publish = "public"
+
+
 [build.environment]
 HUGO_VERSION = "0.172.3"
 
