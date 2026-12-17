@@ -12,8 +12,9 @@ paste it into a support request.
 
 1. Sign in to {{< brand >}}.
 2. Choose {{< menu-item "my-profile" >}} from the menu.
-3. Find the **Authentication Token** card. Choose the show button to reveal
-   the token, or use the copy button next to it.
+3. Find the **Authentication Token** card. Choose the show button
+   {{< icon "show" >}} to reveal the token, or use the copy button
+   {{< icon "copy" >}} next to it.
 
 ## Use your token
 
@@ -28,9 +29,7 @@ can expose it in browser history, server logs, or shared links.
 ## When your token expires
 
 Signing out invalidates your token immediately. It also expires after
-**24 hours of inactivity** by default. Authenticated activity restarts
-that clock: the 24 hours run from your last activity, not from when you
-copied the token.
+**24 hours of inactivity**. Authenticated activity restarts that clock.
 
 If a script stops working because its token expired:
 

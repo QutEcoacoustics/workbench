@@ -1,13 +1,12 @@
 ---
-title: Can I reuse a recording if I can download it?
+title: What can I use a downloaded recording for?
 linkTitle: Recording reuse
 weight: 30
 ---
 
-Download access and reuse are separate. Check the licence and attribution on
-the project before using the recording in a publication or sharing it elsewhere.
+Check the licence and attribution on the project before
+ using the recording in a publication or sharing it elsewhere.
 
-<!--more-->
+Having access to download and permission to reuse are separate, and one does not imply the other. 
 
-Check the
-licence for the individual project; different projects can have different terms.
+

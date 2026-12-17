@@ -6,3 +6,11 @@ upload-error:
   icon: x-circle-fill
   color: "#dc3545"
   label: Error
+show:
+  icon: eye-fill
+  color: "#6c757d"
+  label: Show
+copy:
+  icon: copy
+  color: "#6c757d"
+  label: Copy
