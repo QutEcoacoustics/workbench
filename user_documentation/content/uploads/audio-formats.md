@@ -50,7 +50,7 @@ for guidance on naming conventions.
 
 Additionally, when ingesting audio files we need you to assign files to a {{< term "site" >}}
 and keep track of the {{< term "utc-offset" >}} used for each deployment (see
-[guidance](./utc-offsets.md)) if your sensor does not automatically record the
+[guidance](utc-offsets.md)) if your sensor does not automatically record the
 UTC offset.
 
 ## What to avoid uploading

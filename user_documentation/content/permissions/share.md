@@ -4,7 +4,7 @@ description: "Share a {term:project}, choose reader, writer, or owner access, an
 weight: 30
 ---
 
-As a project owner, open the project and choose {{< menu-item "edit-permissions" >}}. Pick
+As a project owner, open the project and choose {{< menu-item "permissions-edit" >}}. Pick
 the lowest level that lets the person do their work:
 
 | Level  | What it lets someone do                                                |

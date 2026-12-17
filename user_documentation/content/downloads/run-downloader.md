@@ -22,7 +22,7 @@ and PowerShell 7 or newer.
    Open PowerShell 7 in that folder.
    **macOS or Linux:** open Terminal in that folder, run
    `chmod +x download_audio_files.ps1`, then enter `pwsh` to start PowerShell.
-4. Return to the signed-in {{< menu-item "download-recordings" >}} page. Copy its private
+4. Return to the signed-in {{< menu-item "recordings-download" >}} page. Copy its private
    run command, paste it into PowerShell and press **Enter**. Keep the command
    and terminal output private: they can contain a sign-in token.
 5. Leave PowerShell running until it says **Done!** Look in the folder where

@@ -4,7 +4,7 @@ description: Choose a batch upload for files already recorded or a streaming upl
 weight: 10
 ---
 
-Open the project and choose {{< menu-item "recording-uploads" >}}, then {{< menu-item "new-upload" >}}.
+Open the project and choose {{< menu-item "upload-list" >}}, then {{< menu-item "upload-new" >}}.
 
 | Choose                     | Use it when                                                                       | What happens                                                                                                            |
 | -------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |

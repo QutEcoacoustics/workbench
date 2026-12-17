@@ -4,7 +4,7 @@ title: Acoustic Workbench Docs
 
 params:
   brand_name: Acoustic Workbench
-  brand_article: "the " # Set to "the" for A2O; leave empty for Ecosounds.
+  brand_article: "the" # Set to "the" for A2O; leave empty for Ecosounds.
   client_domain: https://example.invalid
   api_domain: https://api.example.invalid
   primary_color: "#912f00" # Use a quoted six-digit hex color.

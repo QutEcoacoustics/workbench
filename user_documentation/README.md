@@ -40,8 +40,9 @@ it in red; no per-diagram configuration is needed.
 **Adding a menu item:**
 
 1. Find the action in the client's `baw-action-menu`.
-2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon. Set `primary: true` only for a highlighted action.
-3. Use the key in `menu-item` rather than repeating the label in prose.
+2. Add a lowercase, hyphenated key to [menu_items.yaml](data/menu_items.yaml) with the exact `title` and an optional [Bootstrap Icons](https://icons.getbootstrap.com/) `icon`. Omit `icon`, leave it empty, or set it to `null` for a label without an icon.
+3. Set `class` to match the button in the client. Use `theme` for the workbench gradient or `primary` for Bootstrap blue. The other Bootstrap options are `secondary`, `success`, `danger`, `warning`, and `info`. Prefix any of the seven with `outline-` for an outline, e.g. `class: outline-primary`. Omit `class` for a neutral menu item.
+4. Use the key in `menu-item` rather than repeating the label in prose.
 
 ### Terms in front matter
 
@@ -58,6 +59,7 @@ description: "Keep each {term:site}'s {term:audio-recording:plural} together."
 - Quote the whole YAML value. Unknown terms, invalid forms, and malformed placeholders fail the build.
 - Labels are replaced in headings, browser titles, navigation, cards, FAQ entries, search, and RSS. URLs and aliases do not change.
 - Only marked terms are replaced. Keep literal names when discussing terminology on other workbenches.
+- Use `{brand}`, `{brand:cap}`, or `{brand:bare}` for the workbench name, as with the `brand` shortcode. In front matter it is plain text, not a link.
 
 ## Alerts
 

@@ -272,8 +272,10 @@ pre.mermaid .grid text {
     gap: 0.35rem;
     max-width: 100%;
     padding: 0.125rem 0.625rem;
-    background: var(--bs-light);
-    color: #000;
+    /* Use Bootstrap's variant colours without the interactive .btn behaviour. */
+    background: var(--bs-btn-bg, transparent);
+    color: var(--bs-btn-color);
+    border: 1px solid var(--bs-btn-border-color, transparent);
     font-size: 0.85rem;
     line-height: 1.5;
 }
@@ -281,7 +283,7 @@ pre.mermaid .grid text {
     align-self: center;
     line-height: 1;
 }
-.docs-menu-item-primary {
+.docs-menu-item.btn-theme {
     color: white;
     background: linear-gradient(
         to right,
@@ -289,8 +291,9 @@ pre.mermaid .grid text {
         color-mix(in srgb, var(--docs-primary) 65%, #182332)
     );
 }
-.docs-menu-item-warning {
-    background: var(--bs-warning);
+.docs-menu-item.btn-outline-theme {
+    color: var(--docs-link);
+    border-color: currentColor;
 }
 .topic-card {
     border-top: 3px solid var(--docs-tint);

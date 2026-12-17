@@ -11,7 +11,7 @@ share it or paste it into a support request.
 ## Get your token
 
 1. Sign in to {{< brand >}}.
-2. Choose {{< menu-item "my-profile" >}} from the menu.
+2. Choose {{< menu-item "profile-view" >}} from the menu.
 3. Find the **Authentication Token** card. Choose the show button
    {{< icon "show" >}} to reveal the token, or use the copy button
    {{< icon "copy" >}} next to it.

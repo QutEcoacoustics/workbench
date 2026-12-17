@@ -13,10 +13,12 @@ on:
         required: false
         default: main
         type: string
+      netlify_site_id:
+        description: Site ID of the instance's Netlify documentation project
+        required: false
+        type: string
     secrets:
       netlify_auth_token:
-        required: true
-      netlify_site_id:
         required: true
 
 permissions:
@@ -27,7 +29,15 @@ jobs:
     name: Build and publish
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NETLIFY_SITE_ID: ${{ inputs.netlify_site_id || secrets.netlify_site_id }}
     steps:
+      - name: Require a Netlify site ID
+        if: env.NETLIFY_SITE_ID == ''
+        run: |
+          echo "::error::Set with.netlify_site_id in the instance documentation workflow."
+          exit 1
+
       - name: Checkout instance repository
         uses: actions/checkout@v4
         with:
@@ -79,16 +89,14 @@ jobs:
       - name: Publish to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.netlify_auth_token }}
-          NETLIFY_SITE_ID: ${{ secrets.netlify_site_id }}
         run: >-
           netlify deploy
+          --site "$NETLIFY_SITE_ID"
           --prod
           --dir "$GITHUB_WORKSPACE/public"
           --message "Publish user documentation from $GITHUB_REPOSITORY@$GITHUB_SHA"
 
       - name: Report Netlify site
-        env:
-          NETLIFY_SITE_ID: ${{ secrets.netlify_site_id }}
         run: |
           echo "Netlify site ID: $NETLIFY_SITE_ID"
           {

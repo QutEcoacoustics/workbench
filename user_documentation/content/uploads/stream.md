@@ -18,7 +18,7 @@ later.
    hours ahead of {{< term "utc" >}}. Use the actual recorder offset, not the
    offset in this example. See the
    [recording filename guide](https://github.com/ecoacoustics/metadata-standard/blob/master/filenames.md).
-4. Check {{< menu-item "audio-recordings" >}} for the test file. An accepted file disappears
+4. Check {{< menu-item "recordings-list" >}} for the test file. An accepted file disappears
    from the SFTP folder; that is normal. Duplicate or corrupt files are
    rejected. Check the first result before leaving the recorder unattended.
 

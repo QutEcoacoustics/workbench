@@ -5,7 +5,7 @@ weight: 10
 ---
 
 1. Sign in. Open the project, site or point that contains the recording and
-   choose {{< menu-item "audio-recordings" >}}.
+   choose {{< menu-item "recordings-list" >}}.
 2. Find the row by recording date, duration or original filename. Use the
    play button first if you want to check you have the right sound.
 3. Choose the download arrow labelled **Download audio recording** in that

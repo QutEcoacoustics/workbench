@@ -6,10 +6,10 @@ weight: 20
 
 Have a link from a colleague? For a private project, you need to be both signed in **and** have been granted permission.  
 
-First, make sure you are signed in to {{< brand >}}. If you see *Unauthorized Access*, go to {{< menu-item "log-in" >}}, or if you don't have an account yet, {{< menu-item "register" >}}.
+First, make sure you are signed in to {{< brand >}}. If you see *Unauthorized Access*, go to {{< menu-item "account-log-in" >}}, or if you don't have an account yet, {{< menu-item "account-register" >}}.
 
-1. If you still cannot open the project, go to {{< menu-item "projects" >}}
-   and choose {{< menu-item "request-access" >}}.
+1. If you still cannot open the project, go to {{< menu-item "project-list" >}}
+   and choose {{< menu-item "access-request" >}}.
 2. Select the project. In **Reason**, say what you need to do: listen to
    recordings, label sounds, or download original files.
 3. Submit the request. If the project isn't listed, ask its owner or the

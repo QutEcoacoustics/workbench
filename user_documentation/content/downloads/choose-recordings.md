@@ -9,8 +9,9 @@ This is more reliable for large numbers of files which might take a long time.
 
 1. Sign in to {{< brand >}} and open the project, site, or point you want. Starting at a
    **point** limits the selection to that recording location.
-2. Choose {{< menu-item "download-recordings" >}}. Use **Filter by date** to set the period.
-   The dates here use **{{< term "utc" >}}**.
+2. Choose {{< menu-item "recordings-download" >}}. Use **Filter by date** to set the period.
+   The dates here use **{{< term "utc" >}}**: if a local morning is missing, widen
+   the date range by a day and check the results.
 3. To select a daily window, choose **Filter by time of day**.
    - A recording
      that overlaps that window is included **in full**. For example, selecting
@@ -23,7 +24,7 @@ This is more reliable for large numbers of files which might take a long time.
      instead.
 4. In the preview of the selection shown on the page,
    check a few rows: do the site, recorded time, duration and filenames look
-   right?
+   right? Start with a small selection before requesting a season's worth.
 5. Choose **Download Script**. 
    - This only downloads a script that you run on your computer for **the filter you set**.
    - It doesn't download the actual audio yet.

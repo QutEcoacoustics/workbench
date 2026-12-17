@@ -38,18 +38,17 @@ Other parameters, comments, formatting, and instance-specific assets remain
 under the instance repository's control. The `user_documentation/config.yaml`
 file is output from the Ansible play; do not create it by hand.
 
-## Required GitHub secrets
+## Netlify target and GitHub secrets
 
-Create a separate Netlify site for each instance before its first deployment and
-record its site ID. After the workflow deploys, use the printed site ID to
+Set `with.netlify_site_id` in the instance workflow to its documentation site
+ID. The ID identifies the deploy target; it is not a credential. The publisher
+also accepts the former Site ID secret for callers that have not yet migrated.
+Without either value, the job stops before deployment; it does not provision a
+site. After deployment, use the printed site ID to
 configure the custom domain from that instance's `workbench_docs_domain` value.
 
-Set these repository secrets on each instance repository:
-
-| Secret | Value |
-| --- | --- |
-| `NETLIFY_AUTH_TOKEN` | Netlify personal access token with access to the documentation site |
-| `USER_DOCUMENTATION_NETLIFY_SITE_ID` | ID of the separate Netlify documentation site |
+Set `NETLIFY_AUTH_TOKEN` as a secret on each instance repository. Use a Netlify
+personal access token with access to the documentation site.
 
 Set `USER_DOCUMENTATION_DISPATCH_TOKEN` on `workbench`. Use a fine-grained
 personal access token with **Contents: Read and write** access to:
