@@ -4,11 +4,13 @@ description: Find upload connection settings and use SFTP with a desktop app or 
 weight: 30
 ---
 
-SFTP (Secure File Transfer Protocol) is a standard way to transfer files securely over the internet.
+{{< term "sftp" >}} (Secure File Transfer Protocol) is a standard way to
+transfer files securely over the internet.
 
 There are many applications that support SFTP. See [SFTP apps](software/_index.md) for a list of recommended apps.
 
-Every _Upload_ slot on {{< brand >}} has a unique set of connection details: the SFTP username and password are specific to that upload.
+Every {{< term "upload-slot" "cap" >}} on {{< brand >}} has a unique set of
+connection details: the SFTP username and password are specific to that upload.
 
 > [!TIP]
 > Your password for {{< brand >}} is not the same as an _Upload_ password.

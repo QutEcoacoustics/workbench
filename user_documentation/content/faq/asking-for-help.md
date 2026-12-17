@@ -6,8 +6,8 @@ weight: 40
 
 Include a link to the **specific project, recording or upload**, what you were
 trying to do, what happened, and any warning or error text. A screenshot can
-help with a page problem. Never send your password, SFTP link or a command
-containing your sign-in token.
+help with a page problem. Never send your password, {{< term "sftp" >}} link or a command
+containing your {{< term "api-token" >}}.
 
 <!--more-->
 

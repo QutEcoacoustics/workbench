@@ -8,7 +8,7 @@ weight: 20
 > This is relevant to [batch](choose.md) uploading only.
 
 1. Follow the [sensor folder layout](mailing-data.md#folder-layout):
-   keep each sensor's audio and metadata together, with the original filenames
+   keep each sensor's audio and {{< term "metadata" >}} together, with the original filenames
    and folders intact. If a sensor used several SD cards, we recommend one
    subfolder per card.
 2. Note the recording {{< term "site" >}} or {{< term "point" >}} and the recorder's clock setting for

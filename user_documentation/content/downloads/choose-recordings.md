@@ -10,12 +10,12 @@ This is more reliable for large numbers of files which might take a long time.
 1. Sign in to {{< brand >}} and open the project, site, or point you want. Starting at a
    **point** limits the selection to that recording location.
 2. Choose {{< menu-item "download-recordings" >}}. Use **Filter by date** to set the period.
-   The dates here use **UTC**.
+   The dates here use **{{< term "utc" >}}**.
 3. To select a daily window, choose **Filter by time of day**.
    - A recording
      that overlaps that window is included **in full**. For example, selecting
      06:00 to 06:15 does not cut each file to 15 minutes.
-   - The time of day is in the timezone set for the site. If a site is listed as
+   - The time of day is in the {{< term "time-zone" >}} set for the site. If a site is listed as
      missing a time zone, ask the owner to set it before relying on this filter.
    - By default, **Ignore day light savings (DST)** is ticked, so the filter
      uses the site's standard time all year. During daylight saving time, this

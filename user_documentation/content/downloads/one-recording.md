@@ -11,5 +11,8 @@ weight: 10
 3. Choose the download arrow labelled **Download audio recording** in that
    row. Save the file to your computer.
 
-This downloads the **whole original file**, not just the portion shown on screen. If you can play recording 
-in the website but can't download the whole recording, check [who may download originals](/permissions/allow-download.md). If you want the times and labels of calls instead, [download annotations](annotations.md).
+This downloads the **whole {{< term "original-recording" >}}**, not just the
+portion shown on screen. If you can play the recording in the website but
+can't download the whole recording, check
+[who may download originals](/permissions/allow-download.md). If you want the
+times and labels of calls instead, [download annotations](annotations.md).

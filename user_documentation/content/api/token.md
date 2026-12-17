@@ -5,8 +5,8 @@ weight: 10
 ---
 
 Scripts and tools authenticate with your personal **authentication token**
-(also called an API token). Treat it like your password: never share it or
-paste it into a support request.
+(also called an {{< term "api-token" >}}). Treat it like your password: never
+share it or paste it into a support request.
 
 ## Get your token
 
@@ -18,7 +18,7 @@ paste it into a support request.
 
 ## Use your token
 
-The API accepts the same token in either of two places:
+The {{< term "api" >}} accepts the same token in either of two places:
 
 - **Request header (preferred):** `Authorization: Token token="YOUR_TOKEN"`
 - **Query string:** `GET /projects/1?user_token=YOUR_TOKEN`

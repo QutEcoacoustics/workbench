@@ -22,4 +22,4 @@ while a stage is running and return to the upload page later to check the progre
 > [!NOTE]
 > You can only transfer files during the **Uploading** stage.
 > During every other stage  the upload is being processed and we 
-> close the connection to prevent inaccurate metadata and validation errors.
+> close the connection to prevent inaccurate {{< term "metadata" >}} and validation errors.
