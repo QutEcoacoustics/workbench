@@ -14,8 +14,8 @@ on:
         default: main
         type: string
       netlify_site_id:
-        description: Site ID of the instance's Netlify documentation project
-        required: false
+        description: Netlify Site ID of the existing documentation project
+        required: true
         type: string
     secrets:
       netlify_auth_token:
@@ -30,12 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NETLIFY_SITE_ID: ${{ inputs.netlify_site_id || secrets.netlify_site_id }}
+      NETLIFY_SITE_ID: ${{ inputs.netlify_site_id }}
     steps:
       - name: Require a Netlify site ID
-        if: env.NETLIFY_SITE_ID == ''
+        if: inputs.netlify_site_id == ''
         run: |
-          echo "::error::Set with.netlify_site_id in the instance documentation workflow."
+          echo "::error::Set with.netlify_site_id to the existing Netlify documentation Site ID."
           exit 1
 
       - name: Checkout instance repository
@@ -97,6 +97,7 @@ jobs:
           netlify deploy
           --site "$NETLIFY_SITE_ID"
           --prod
+          --no-build
           --dir "$GITHUB_WORKSPACE/public"
           --message "Publish user documentation from $GITHUB_REPOSITORY@$GITHUB_SHA"
 
