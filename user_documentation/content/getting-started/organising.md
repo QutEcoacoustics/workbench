@@ -53,7 +53,7 @@ gantt
   {{< term "audio-recording" "plural" >}} belong to **Ridge mallee**, while
   sensor B continues at Boardwalk.
 
-## Do provide accurate metadata
+## Do provide accurate {{< term "metadata" >}}
 
 - Choose a good name
 - Provide a description
@@ -61,7 +61,7 @@ gantt
   - Accurate metadata ensures collected data is useful
   - Helps maintain consistency across different deployments and sensors
   - Location data is fed to analyses and visualisations, improving the accuracy and relevance of results
-  - Location data is protected! There is no reason to withhold accurate coordinates from the {{< term "site" >}} metadata. See [Location Obfuscation](/data-sensitivity/location-obfuscation.md)
+  - Location data is protected! There is no reason to withhold accurate coordinates from the {{< term "site" >}} metadata. The {{< term "location-obfuscation" >}} feature is explained in the [location protection guide](/data-sensitivity/location-obfuscation.md).
 - Choose a timezone for your {{< term "site" >}}
 
 ## Do keep recordings together

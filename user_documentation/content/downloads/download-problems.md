@@ -1,5 +1,5 @@
 ---
-title: Download problems
+title: Troubleshooting downloads
 description: Troubleshoot or restart a batch download when the audio downloader stops or reports an error.
 weight: 40
 ---

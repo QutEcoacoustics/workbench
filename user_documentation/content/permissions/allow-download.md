@@ -6,10 +6,12 @@ weight: 40
 
 Generally {{< brand >}} allows anyone with reader access to playback audio on the website.
 
-However, we treat downloading the original file separately from playback.
-Original audio files can contain sensitive metadata in their headers, such as
-GPS coordinates. [Location obfuscation](/data-sensitivity/location-obfuscation.md)
-changes what other viewers see on the map, not the contents of the original file.
+However, permission to download the {{< term "original-recording" >}} is
+separate from permission to play it back. Original audio files can contain
+sensitive {{< term "metadata" >}} in their headers, such as
+GPS coordinates. {{< term "location-obfuscation" "cap" >}} changes what
+other viewers see on the map, not the contents of the original file. Read
+[how location obfuscation works](/data-sensitivity/location-obfuscation.md).
 We keep that metadata intact and leave it to project owners to decide who else
 can download it.
 

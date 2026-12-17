@@ -28,7 +28,7 @@ The same layout applies to remote transfers and hard drives sent by post.
 2. If a sensor used multiple SD cards, we recommend a separate subfolder for
    each card. This keeps files with the same name from overwriting one another.
 3. Copy **all files and folders** from each card as the sensor wrote them,
-   including audio files and metadata files. Keep the original filenames and
+   including audio files and {{< term "metadata" >}} files. Keep the original filenames and
    folder structure. {{< brand "cap" >}} currently ignores metadata files, but we
    plan to extract information from them in future.
 

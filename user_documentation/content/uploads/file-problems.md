@@ -6,7 +6,7 @@ weight: 110
 
 > [!WARNING]
 > Any file that has a warning or error will be ignored by the upload.
-> Add metadata and {{< menu-item "upload-check-changes" >}} to resolve warnings before confirming the batch.
+> Add {{< term "metadata" >}} and {{< menu-item "upload-check-changes" >}} to resolve warnings before confirming the batch.
 
 Open the flagged folder in **Review**. Read the warning before changing a
 setting, replacing a file or asking for help.
@@ -14,7 +14,7 @@ setting, replacing a file or asking for help.
 | What you see                                                 | What to do                                                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | {{< icon "upload-warning" >}} No site or point               | Assign it in Review, then choose {{< menu-item "upload-check-changes" >}}.                                                                                                                                                                                                               |
-| {{< icon "upload-warning" >}} Missing UTC offset             | Assign it in the review stage. See [UTC offsets](utc-offsets.md) for guidance.                                                                                                                                                                                                   |
+| {{< icon "upload-warning" >}} Missing {{< term "utc-offset" >}} | Assign it in the review stage. See [UTC offsets](utc-offsets.md) for guidance. |
 | {{< icon "upload-warning" >}} No recorded date               | The workbench couldn't find a recording time in the file information. If you know the correct time, choose {{< menu-item "upload-add-more-files" >}} and try adding it to the filename. If the warning remains, contact support.                                                         |
 | {{< icon "upload-warning" >}} Date in the future             | The recorder's clock was probably wrong. If you know the correct start time, choose {{< menu-item "upload-add-more-files" >}}, rename the file with the correct date and time, then check again. If the date is stored inside the file, or you don't know the correct time, contact support. |
 | {{< icon "upload-warning" >}} Invalid characters in filename | Rename the file to remove the marked characters, then upload it again.                                                                                                                                                                                                                   |

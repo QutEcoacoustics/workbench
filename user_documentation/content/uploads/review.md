@@ -4,9 +4,11 @@ description: "Assign recordings to a {term:site} or {term:point}, check the reco
 weight: 80
 ---
 
-The review page will show warnings or errors if there is something wrong with a file or its metadata that won't allow it to be processed.
+The review page will show warnings or errors if there is something wrong with
+a file or its {{< term "metadata" >}} that won't allow it to be processed.
 
-- {{< icon "upload-warning" >}} **Warning:** A problem with the metadata, such as a missing site or UTC offset.
+- {{< icon "upload-warning" >}} **Warning:** A problem with the metadata, such as
+  a missing site or {{< term "utc-offset" >}}.
 - {{< icon "upload-error" >}} **Error:** Usually related to problems with the file contents.
 
 Not sure about a warning or error? [Check what the file problem means](file-problems.md) before confirming.

@@ -1,29 +1,106 @@
 annotation:
   definition: >-
-    A labelled mark on part of an audio recording that identifies a sound
-    event, such as a species call.
+    A short section of audio delimited by time and frequency bounds, with tags that can 
+    describe the sound, such as the species that made it.
+api:
+  definition: >-
+    An application programming interface. The Workbench API lets scripts and
+    other software request data without using the website.
+api-token:
+  definition: >-
+    A private credential that lets a script or app make requests to the
+    Workbench as you. Treat it like a password.
 audio-recording:
   definition: >-
     A continuous audio file captured by a sensor at one location.
-point:
+codec:
   definition: >-
-    The label for a recording location within a grouped area.
-project:
+    A method for encoding and decoding audio, such as Opus or Vorbis.
+    The same file container can support more than one codec.
+csv:
   definition: >-
-    A logical collection of work: the audio recordings, places, and
-    permissions for one study or collection.
-region:
-  definition: >-
-    A group of sites that belong to the same area.
-site:
-  definition: >-
-    A place on the ground where a sensor was deployed to collect audio
-    recordings.
+    Comma-separated values. A plain-text table format that can be opened in
+    a spreadsheet. This is used, for example, for annotation export.
 deployment:
   definition: >-
-    The act of installing a sensor at a location to collect data.
-    Deployments start and end, and metadata is often collected
-    by the deployer. 
-    If a sensors is faulty or fails, its deployment ends,
-    and another device may deployed in the same location - that's a new deployment.
+    A period when an acoustic sensor is installed at a location to collect
+    recordings. Replacing the sensor starts a new deployment. The platform does not 
+    store any deployment information explicitly, however the term is still used in documentation
+    to describe the data collection and upload process. 
+location-obfuscation:
+  definition: >-
+    Showing an approximate or substitute map position, or hiding the map
+    position, to protect the recorded coordinates. It does not remove GPS
+    information from original audio files.
+lossless-compression:
+  definition: >-
+    Reducing an audio file's size without discarding any audio information.
+    Decoding the file restores the original audio samples.
+metadata:
+  definition: >-
+    Information about a recording rather than the sound itself, such as when
+    or where it was made. It may come from the filename, be stored inside
+    the audio file, or be supplied separately.
+original-recording:
+  definition: >-
+    The full audio file, not just the portion you listen to on the website.
+    Permission to listen does not necessarily include permission to download
+    the original.
+point:
+  definition: >-
+    A single recording location within a region. At a given point, recordings 
+    cannot overlap in time because they are from a single sensor.
+project:
+  definition: >-
+    A logical collection of work. Sites or regions exist within a project, and
+    permissions are applied to a project. The organisational hierarchy is either
+    project → region → point or project → site.
+region:
+  definition: >-
+    A group of points (recording locations) within a project.
+sample-rate:
+  definition: >-
+    The number of audio samples captured per second, measured in hertz (Hz).
+    For example, 48 kHz means 48,000 samples per second.
+sftp:
+  definition: >-
+    SSH File Transfer Protocol. A secure way to copy files to the Workbench
+    using a transfer app and the connection details for a specific upload.
+site:
+  definition: >-
+    Another name for a point. The term site is used for locations grouped directly
+    under a project rather than a region.  At a given site, recordings 
+    cannot overlap in time because they are from a a single sensor.
+spectrogram:
+  definition: >-
+    A picture of sound over time. One axis shows time, the other shows
+    frequency, and the shading shows how strong the sound is at each
+    frequency and moment.
+streaming-upload:
+  definition: >-
+    An upload in which a connected recorder or automated process sends
+    complete audio files as they become available. It does not broadcast
+    live sound.
+tag:
+  definition: >-
+    A label attached to an annotation, such as a species name or a sound
+    type.
+time-zone:
+  definition: >-
+    A set of rules for local clock time at a location. A time zone can use
+    different UTC offsets during the year if it observes daylight saving.
+utc:
+  definition: >-
+    Coordinated Universal Time, the reference used to compare clock times
+    worldwide. UTC itself has an offset of +00:00 and does not observe
+    daylight saving.
+utc-offset:
+  definition: >-
+    The difference between a clock's time and UTC. For example, +10:00 means
+    the clock is ten hours ahead of UTC. 
+upload-slot:
+  definition: >-
+    A temporary transfer location for one upload. Its connection details
+    are separate from your Workbench sign-in and do not give access to
+    the rest of the project.
 

@@ -27,10 +27,11 @@ have a **public location** that differs from its **recorded coordinates**.
   leaves its coordinates blank.
 
 > [!NOTE]
-> Custom public locations are not available in the UI and must be set through the API.
+> Custom public locations are not available in the UI and must be set through the {{< term "api" >}}.
 > The custom public location feature will be available in the UI in a future release.
 
 > [!IMPORTANT]
-> Location obfuscation does not remove GPS metadata from original audio files.
+> {{< term "location-obfuscation" "cap" >}} does not remove GPS
+> {{< term "metadata" >}} from {{< term "original-recording" "plural" >}}.
 > [Download permissions](/permissions/allow-download.md) control who can
 > obtain those files.

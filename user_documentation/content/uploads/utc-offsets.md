@@ -4,10 +4,12 @@ description: How to set and correct UTC offsets for uploaded files.
 weight: 120
 ---
 
-Any device with a clock is set with a relative offset from UTC (Coordinated Universal Time).
+Any device with a clock is set using a {{< term "utc-offset" >}} from
+{{< term "utc" >}} (Coordinated Universal Time).
 
 For example, your wristwatch in Brisbane Australia is probably set to `UTC+10:00`
-(10 hours ahead of Coordinated Universal Time - the Brisbane time zone).
+(10 hours ahead of Coordinated Universal Time - the Brisbane
+{{< term "time-zone" >}}).
 
 Many sensors - especially older sensors - have no concept of time zones and
 record time stamps according to their on-board clock.
